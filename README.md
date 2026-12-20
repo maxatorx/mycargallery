@@ -16,7 +16,7 @@ Galerie photographique automobile de **Maxime Delmas**. Explorez la collection p
 
 ## Lancer le projet en local
 
-Utilisez **Node.js 22.12 ou plus récent** avec npm. Le catalogue et les aperçus sont inclus dans le dépôt. La consultation des photos originales nécessite une connexion Internet, sans identifiants OVH.
+Utilisez **Node.js 22 (à partir de 22.12) ou 24 LTS** avec npm. Le catalogue et les aperçus sont inclus dans le dépôt. La consultation des photos originales nécessite une connexion Internet, sans identifiants OVH.
 
 ```bash
 git clone https://github.com/maxatorx/mycargallery.git
