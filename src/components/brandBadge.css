@@ -1,0 +1,119 @@
+﻿.brandBadge {
+  --cut: polygon(0 0, 100% 0, 100% 80%, 87% 100%, 0 100%);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 76px;
+  flex: none;
+  clip-path: var(--cut);
+  background: linear-gradient(
+    125deg,
+    #fff1d2,
+    #987044 31%,
+    #ffffff47 62%,
+    #eab16d 86%
+  );
+}
+.brandBadge::before,
+.brandBadge::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+.brandBadge::before {
+  inset: 1px;
+  clip-path: var(--cut);
+  background:
+    linear-gradient(125deg, #ffffff22, transparent 45%),
+    linear-gradient(145deg, #262a30, #090b10);
+}
+.brandBadge::after {
+  bottom: 4px;
+  left: 7px;
+  width: 22px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #efb678 0 5px,
+    transparent 5px 8px
+  );
+  transform: skewX(-28deg);
+}
+.brandBadge img {
+  position: absolute;
+  width: 82%;
+  height: 76%;
+  top: 10%;
+  left: 9%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px #0006);
+}
+.brandBadge span {
+  font:
+    italic 800 28px/1 "Segoe UI",
+    sans-serif;
+  letter-spacing: -1px;
+  color: #f4c38f;
+}
+.brandBadgeLarge {
+  width: 148px;
+  height: 108px;
+}
+.brandBadgeLarge span {
+  font-size: 38px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .brandBadge img {
+    transition: scale 0.25s ease;
+  }
+  a:hover .brandBadge img {
+    scale: 1.06;
+  }
+}
+
+.brandBadge[data-finish="silver"] img {
+  filter: brightness(0) invert(94%) drop-shadow(0 2px 3px #0008);
+}
+.brandBadge[data-finish="satin"]::before {
+  background: linear-gradient(
+    125deg,
+    #aeb3ba,
+    #f5f2eb 38%,
+    #ced1d4 70%,
+    #aaaeb3
+  );
+}
+.brandBadge[data-finish="satin"] img {
+  mix-blend-mode: multiply;
+  filter: none;
+}
+.brandBadge[data-finish="satin"]::after {
+  filter: brightness(0.54);
+}
+.brandBadge:is(
+    [data-brand="aston-martin"],
+    [data-brand="bentley"],
+    [data-brand="hummer"],
+    [data-brand="jeep"],
+    [data-brand="pagani"],
+    [data-brand="mclaren"],
+    [data-brand="mini"],
+    [data-brand="honda"],
+    [data-brand="ford"],
+    [data-brand="kia"]
+  )
+  img {
+  width: 115%;
+  left: -7.5%;
+  height: 105%;
+  top: -5%;
+}
+
+.brandBadge:is([data-brand="audi"], [data-brand="alpine"], [data-brand="jaguar"]) img {
+  width: 110%;
+  height: 98%;
+  left: -5%;
+  top: -1%;
+}

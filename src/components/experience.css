@@ -1,0 +1,408 @@
+﻿.mcg .journeys {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+.mcg .journeys button,
+.explore .chips button,
+.insights button,
+.browseCars button {
+  padding: 9px 13px;
+  border-radius: 20px;
+  border: 1px solid #ffffff27;
+  background: #191b20;
+  color: #ddd;
+  cursor: pointer;
+  font: inherit;
+}
+.mcg .journeys button:first-child,
+.mcg .explore .chips [aria-pressed="true"] {
+  color: #efb678;
+  border-color: #efb67880;
+}
+.mcg .explore .chips {
+  gap: 6px;
+}
+.gameGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.panel .gameGrid button,
+.panel .stream button {
+  flex-direction: column;
+  overflow-wrap: anywhere;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  min-height: 60px;
+  background: linear-gradient(145deg, #292a30, #18191e);
+}
+.gameGrid img,
+.guess img,
+.stream img {
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.panel .stream {
+  max-height: 62dvh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+}
+.panel .stream button {
+  height: 60dvh;
+  scroll-snap-align: start;
+}
+.stream img {
+  height: 85%;
+  object-fit: contain;
+}
+.panel .budget button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 6px;
+  margin: 3px 0;
+  text-align: left;
+}
+.budget small {
+  margin-left: auto;
+  white-space: nowrap;
+  color: #edb777;
+}
+.budget img {
+  width: 62px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.mcg .budget input {
+  width: 100%;
+  padding: 14px;
+  background: #28292d;
+  margin: 12px 0;
+  border-radius: 8px;
+}
+.arcade h3,
+.explore h3,
+.insights a,
+.insights summary {
+  color: #efbb81;
+}
+.arcade,
+.explore {
+  line-height: 1.5;
+}
+.guess {
+  margin: 12px 0;
+  overflow: hidden;
+}
+.guess img {
+  max-height: 31dvh;
+}
+.mcg svg.atlas {
+  height: auto;
+  display: block;
+  width: 100%;
+  background: #0b0c12;
+  border-radius: 12px;
+}
+.atlas path {
+  fill: #343941;
+  stroke: #141519;
+  stroke-width: 0.4;
+}
+.atlas .linked,
+.atlas circle {
+  fill: #daac72;
+  cursor: pointer;
+}
+.atlas circle {
+  stroke: #111;
+}
+.atlas .linked:hover,
+.atlas circle:hover {
+  fill: white;
+}
+.popup[role="dialog"] {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--marque) 11%, #14161a),
+    #101114 48%
+  );
+  border-top: 3px solid var(--marque);
+}
+.popup .thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  flex-shrink: 0;
+  padding: 4px;
+}
+.thumbs button {
+  padding: 0;
+  border: 2px solid transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  background: #24262d;
+}
+.thumbs [aria-pressed="true"] {
+  border-color: #efbb81;
+}
+.thumbs img {
+  display: block;
+  width: 78px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.popup .browseCars {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 20;
+  pointer-events: none;
+}
+.popup .browseCars button {
+  background: #08090ccc;
+  color: white;
+  pointer-events: auto;
+  font-size: 12px;
+}
+.carBackdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(24px) brightness(0.46);
+}
+.popup .carrousel .slide img {
+  object-fit: contain !important;
+}
+.insights {
+  font-size: 14px;
+  color: #dcdee2;
+}
+.insights small {
+  color: #afb6bf;
+}
+.insights button {
+  margin: 4px;
+}
+.insights summary {
+  cursor: pointer;
+  margin: 12px 0;
+}
+.dials {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  align-items: center;
+  margin-top: 12px;
+}
+.dials > div {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 92px;
+  height: 92px;
+  font-size: 12px;
+}
+.dials b {
+  font-size: 22px;
+}
+.dial {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 225deg,
+    #ecb574 var(--amount),
+    #ffffff1a 0 270deg,
+    transparent 0
+  );
+  mask: radial-gradient(transparent 61%, #000 62%);
+}
+.cylinders {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cylinders i {
+  width: 12px;
+  height: 16px;
+  border: 1px solid #efbc81;
+  border-radius: 3px;
+  background: #efbc8122;
+}
+.cylinders i:nth-child(even) {
+  transform: translateY(-4px);
+}
+.race {
+  height: 7px;
+  background: #404043;
+  margin: 6px 0 16px;
+  border-radius: 5px;
+}
+.race div {
+  background: #efbb81;
+  height: 100%;
+  transform-origin: left;
+}
+@keyframes accelerate {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes revealHero {
+  from {
+    opacity: 0.35;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .comparison details[open] .race div {
+    animation: accelerate linear both;
+  }
+  .feature > img {
+    animation: revealHero 0.9s ease-out;
+  }
+  .dial {
+    animation: revealHero 0.7s ease-out;
+  }
+}
+@media (max-width: 680px) {
+  .mcg .journeys {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-bottom: 5px;
+  }
+  .mcg .journeys button {
+    white-space: nowrap;
+  }
+  .mcg .arrows button {
+    width: 32px;
+    height: 32px;
+  }
+  .mcg .arrows {
+    gap: 4px;
+    right: 8px;
+  }
+  .panel .gameGrid button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 350px) {
+  .mcg .arrows {
+    bottom: 68px;
+  }
+  .intro p {
+    font-size: 11px;
+  }
+}
+.account,
+.account * {
+  box-sizing: border-box;
+}
+.account > div,
+.login-modal-overlay form,
+.register-modal-overlay form {
+  background: #17191d !important;
+  color: #fafafa !important;
+  border: 1px solid #494240 !important;
+  border-radius: 18px !important;
+  font-family: inherit !important;
+}
+.account :is(h1, h2, h3, p, span, label) {
+  color: #eee !important;
+}
+.account button,
+.login-modal-overlay button,
+.register-modal-overlay button {
+  font-family: inherit !important;
+}
+
+:is(.register-modal-overlay, .login-modal-overlay) form {
+  max-height: 85dvh;
+  overflow: auto;
+  box-sizing: border-box;
+  gap: 14px !important;
+  padding: 28px !important;
+}
+:is(.register-modal-overlay, .login-modal-overlay)
+  form
+  :is(h2, p, label, small) {
+  color: #eee !important;
+  font-family: inherit !important;
+}
+:is(.register-modal-overlay, .login-modal-overlay) form input {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.sync {
+  padding: 14px;
+  background: #1a1b1f;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+.sync summary,
+.mcg .sync a,
+.mcg .sync button {
+  color: #efb87e;
+  cursor: pointer;
+  margin-right: 15px;
+}
+.sync input {
+  max-width: 100%;
+}
+.sync p {
+  line-height: 1.55;
+}
+@media (max-width: 450px) {
+  .mcg nav > * {
+    font-size: 10px;
+  }
+}
+
+.atlas path.chosen {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+
+.explore .timeline {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding-left: 12px;
+  border-left: 2px solid #e8b277;
+}
+.lineage {
+  border-left: 2px solid var(--marque);
+  list-style: none;
+  padding-left: 14px;
+  line-height: 2;
+}
+@media (min-width: 950px) {
+  .mcg dialog:has(.explore) {
+    width: 840px;
+  }
+  .explore .gameGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.xp{display:flex;align-items:center;gap:12px}.xp progress{flex:1;min-width:0;accent-color:#edb777}

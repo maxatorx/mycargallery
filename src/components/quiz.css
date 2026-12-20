@@ -1,0 +1,118 @@
+﻿.quiz {
+  margin-top: 16px;
+}
+.quiz b,
+.quiz .review span {
+  color: var(--accent);
+}
+.quiz h3 {
+  margin: 8px 0 16px;
+  font-size: 21px;
+  outline: none;
+}
+.quiz .laps {
+  display: flex;
+  gap: 5px;
+  margin: 12px 0 20px;
+}
+.quiz i {
+  height: 5px;
+  background: #393939;
+  border-radius: 4px;
+  flex: 1;
+}
+.quiz i.current {
+  background: var(--accent);
+}
+.quiz img {
+  display: block;
+  width: 100%;
+  height: clamp(125px, 27dvh, 265px);
+  object-fit: contain;
+  background: #101012;
+  border-radius: 10px;
+}
+.quiz .choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.quiz .choices button,
+.quiz button.review {
+  justify-content: flex-start;
+  padding: 12px;
+  text-align: left;
+  background: #242529;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.quiz button.review {
+  width: 100%;
+  margin-bottom: 5px;
+  justify-content: space-between;
+}
+.quiz .choices span {
+  color: #ddd;
+  border: 1px solid #ffffff36;
+  border-radius: 6px;
+  padding: 4px 7px;
+}
+.quiz .choices button:disabled {
+  opacity: 1;
+}
+.quiz .choices button.rightAnswer,
+.quiz i.rightAnswer {
+  background: #215239;
+  border-color: #72dfa2;
+}
+.quiz .choices button.wrongAnswer,
+.quiz i.wrongAnswer {
+  background: #713335;
+  border-color: #ff9999;
+}
+.quiz .clue {
+  white-space: pre-line;
+  background: #302a23;
+  padding: 12px;
+  line-height: 1.7;
+  border-radius: 8px;
+}
+.quiz button.hint {
+  font-size: 13px;
+  border: none;
+  color: var(--accent);
+  min-height: 32px;
+  margin-top: 6px;
+}
+.quiz p {
+  line-height: 1.5;
+  color: #dadada;
+}
+.quiz small {
+  display: block;
+  margin-top: 14px;
+  color: #acacb0;
+}
+.quiz button.gold {
+  width: 100%;
+}
+@media (max-width: 540px) {
+  .quiz .choices {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .quiz .choices button {
+    padding: 7px;
+  }
+  .quiz h3 {
+    font-size: 18px;
+  }
+  .quiz img {
+    height: 19dvh;
+  }
+  .quiz .row button {
+    flex: 1;
+    padding: 8px;
+  }
+}

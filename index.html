@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preload" as="image" href="/assets/mcg-512.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/assets/mcg-192.png" />
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+    <link rel="dns-prefetch" href="//mycargalery-img.s3.eu-west-par.io.cloud.ovh.net" />
+    <link rel="preconnect" href="https://mycargalery-img.s3.eu-west-par.io.cloud.ovh.net" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyCarGallery — Collection de voitures et motos de prestige</title>
+    <meta name="description" content="MyCarGallery présente une collection de voitures et motos de prestige avec fiches détaillées, comparateur et favoris." />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#1b1b1b" />
+    <link rel="canonical" href="https://maxime-delmas.fr/mycargallery/" />
+    <meta property="og:site_name" content="MyCarGallery" />
+    <meta property="og:title" content="MyCarGallery — Collection de voitures et motos de prestige" />
+    <meta property="og:description" content="Explorez une sélection de voitures et motos de prestige avec fiches détaillées, comparateur et favoris." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://maxime-delmas.fr/mycargallery/" />
+    <meta property="og:image" content="https://maxime-delmas.fr/mycargallery/assets/favicon.jpeg" />
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="MyCarGallery — Collection de voitures et motos de prestige" />
+    <meta property="twitter:description" content="Explorez une sélection de voitures et motos de prestige avec fiches détaillées, comparateur et favoris." />
+    <meta property="twitter:image" content="https://maxime-delmas.fr/mycargallery/assets/favicon.jpeg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "MyCarGallery",
+        "url": "https://maxime-delmas.fr/mycargallery/",
+        "description": "Collection de voitures et motos de prestige avec fiches détaillées, comparateur et favoris.",
+        "inLanguage": "fr-FR"
+      }
+    </script>
+    <style>
+      html,body {margin:0;background:#0a0b0d}
+      #mcg-intro {
+        position:fixed; inset:0; z-index:99999; display:grid; place-items:center;
+        background:#0a0b0d; animation:mcg-intro-out 1s linear forwards;
+      }
+      #mcg-intro img {width:min(68vw,320px);height:auto;clip-path:inset(32% 14% 30%);filter:grayscale(1) contrast(1.48);mix-blend-mode:screen}
+      @keyframes mcg-intro-out {
+        0%,84% {opacity:1}
+        100% {opacity:0;visibility:hidden;pointer-events:none}
+      }
+      @media(prefers-reduced-motion:no-preference){
+        #mcg-intro img {animation:mcg-logo-in .85s cubic-bezier(.2,.65,.3,1) both}
+        @keyframes mcg-logo-in {from{opacity:.75;transform:scale(.91)}to{opacity:1;transform:scale(1)}}
+      }
+    </style>
+  </head>
+  <body>
+    <div id="mcg-intro" aria-hidden="true">
+      <img src="/assets/mcg-512.png" alt="" width="256" height="256" fetchpriority="high" />
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
