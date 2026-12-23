@@ -5,7 +5,7 @@ import LanguageSwitch from "../components/LanguageSwitch";
 import { english, numberLocale, tr } from "../utils/language.js";
 import PhotoViewer from "../components/PhotoViewer";
 import Sync from "../components/Sync";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useRef, startTransition } from "react";
 import Arcade from "../components/Arcade";
 import "../components/experience.css";
 import "./editorial.css";
@@ -383,6 +383,22 @@ function Gallery({ user, toggleFavorite, storage }) {
     </button>
   );
   const count = results.length;
+  const loader = useRef(null);
+  useEffect(() => {
+    const target = loader.current;
+    if (!target) return;
+    if (!("IntersectionObserver" in window)) {
+      more(count);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      startTransition(() => more(limit + 18));
+    }, { rootMargin: "0px 0px 300px" });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [limit, count, view]);
   const controls = (
     <>
       {Object.entries(fieldNames).map(([k, label]) => (
@@ -669,9 +685,9 @@ function Gallery({ user, toggleFavorite, storage }) {
             </div>
           )}
           {count > limit && (
-            <button className="more" onClick={() => more(limit + 18)}>
-              {tr("Afficher plus ·")} {count - limit} {tr("restants")}
-            </button>
+            <div ref={loader} className="gallery-loader" role="status">
+              {tr("Chargement…")}
+            </div>
           )}
           <footer className="row">
             <a href="https://maxime-delmas.fr/">© Maxime Delmas</a>

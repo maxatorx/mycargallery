@@ -125,7 +125,6 @@ body:has(.popup, .comparison, dialog[open]) {
 }
 .mcg .actions button,
 .tools > *,
-.mcg .more,
 .mcg aside button,
 .shareLink,
 .panel button,
@@ -377,9 +376,30 @@ body:has(.popup, .comparison, dialog[open]) {
   font-size: 12px;
   color: #ccc;
 }
-.mcg .more {
+.mcg .gallery-loader {
   display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #ccc;
+  font-size: 14px;
   margin: 32px auto;
+}
+.mcg .gallery-loader::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--line);
+  border-top-color: #d7a364;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mcg .gallery-loader::before {
+    animation: gallery-spin 0.8s linear infinite;
+  }
+}
+@keyframes gallery-spin {
+  to { transform: rotate(360deg); }
 }
 .mcg footer {
   margin-top: 42px;
