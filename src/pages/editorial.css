@@ -100,6 +100,18 @@ html {
 .editorial .intro em {
   font-weight: inherit;
 }
+.editorial .intro h1 {
+  margin-bottom: 14px;
+}
+.editorial .intro .feature-caption {
+  display: block;
+  margin: 0 0 16px;
+  max-width: 35ch;
+  font: 450 clamp(14px, 1.1vw, 18px)/1.5 Manrope, sans-serif;
+  color: #e2dfda;
+  text-wrap: balance;
+  text-shadow: 0 1px 5px #000;
+}
 .editorial .intro button.gold,
 .editorial .intro button.gold:hover:not(:disabled) {
   background: none;
@@ -287,7 +299,11 @@ html {
   .editorial .intro h1 {
     max-width: 100%;
     font-size: clamp(42px, 12vw, 62px);
-    margin: 8px 0 14px;
+    margin: 8px 0;
+  }
+  .editorial .intro .feature-caption {
+    margin-bottom: 10px;
+    color: white;
   }
   .editorial .intro b {
     font-size: 9px;
@@ -552,4 +568,40 @@ html {
   padding: 0;
   margin: 0;
   border-radius: 0;
+}
+
+.editorial .feature > .feature-caption {
+  display: none;
+}
+@media (min-width: 1021px) {
+  .editorial .intro .feature-caption {
+    display: none;
+  }
+  .editorial .intro h1 {
+    margin-bottom: 24px;
+  }
+  .editorial .feature > .feature-caption {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: absolute;
+    bottom: 0;
+    right: max(0px, (100% - 1900px) / 2);
+    width: var(--cover-width);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 9% 3% 2.5%;
+    background: linear-gradient(transparent, #000b);
+    color: white;
+    font-size: clamp(15px, 1.2vw, 21px);
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .editorial .feature > .feature-caption::before {
+    content: "";
+    width: 30px;
+    height: 2px;
+    flex: none;
+    background: var(--accent);
+  }
 }

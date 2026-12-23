@@ -73,9 +73,17 @@ const countryNames = {
   "Coree du Sud": tr("Corée du Sud"),
 };
 const catalog = cars.filter(hasValidImages).map(withValidImages);
-const featured = [9, 179, 67, 82, 106, 1]
-  .map((id) => catalog.find((car) => car.id === id))
-  .filter(Boolean);
+const featured = [
+  [9, "Derrière les persiennes, un V8 biturbo.", "Behind the louvres, a twin-turbo V8."],
+  [179, "Un aileron en queue de canard, et la 911 change de silhouette.", "A ducktail spoiler that reshaped the 911."],
+  [67, "Le dernier acte du V12 de l’Aventador.", "The final bow of the Aventador’s V12."],
+  [82, "Cinq ouvertures sur le flanc, un clin d’œil à l’EB110.", "Five side vents, a nod to the EB110."],
+  [106, "Sous les courbes, une coque en carbone.", "Beneath the curves, a carbon fibre tub."],
+  [1, "Un hommage au V8, avec un regard vers la F40.", "A tribute to the V8 with a glance back at the F40."],
+].flatMap(([id, fr, en]) => {
+  const car = catalog.find((item) => item.id === id);
+  return car ? [{ ...car, caption: english ? en : fr }] : [];
+});
 const ascending = new Set(["weight", "acceleration", "unitsProduced"]);
 function value(c, k) {
   const raw = c[k];
@@ -496,6 +504,7 @@ function Gallery({ user, toggleFavorite, storage }) {
                 }
                 alt={hero.brand + " " + hero.model}
               />
+              <p className="feature-caption">{hero.caption}</p>
               <div className="intro">
                 <b>
                   {hero.category === "Classic/Collectible"
@@ -509,6 +518,7 @@ function Gallery({ user, toggleFavorite, storage }) {
                   {hero.brand} <em>{hero.model}</em>
                 </h1>
 
+                <p className="feature-caption">{hero.caption}</p>
                 <button className="gold" onClick={() => photos(hero)}>
                   {hero.images.length === 1
                     ? tr("Voir la photo")
