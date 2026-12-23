@@ -1,3 +1,5 @@
+import { catalogueCar } from "../utils/catalogueLanguage.js";
+import additions, { published } from "./validatedPhotos.js";
 import {
   ferrariImages,
   bentleyImages,
@@ -246,7 +248,7 @@ const cars = [
   { id: 942, brand: 'Nissan', model: 'GT-R R35 Track Edition', year: 2021, topSpeed: 315, acceleration: 2.9, images: nissanImages["gtrR35TrackEdition"], engine: '3.8L Twin-Turbo V6', power: '600 CV', price: '140 000 €', category: 'Supercar', weight: 1720, unitsProduced: '1500' },
   { id: 943, brand: 'Nissan', model: 'GT-R R35 Black Edition', year: 2021, topSpeed: 315, acceleration: 2.9, images: nissanImages["gtrR35BlackEdition"], engine: '3.8L Twin-Turbo V6', power: '570 CV', price: '115 000 €', category: 'Supercar', weight: 1750, unitsProduced: '5000' },
   { id: 64, brand: 'Nissan', model: 'Silvia S15', year: 2002, topSpeed: 240, acceleration: 5.5, images: nissanImages["silvias15"], engine: 'I4 Turbo', power: '250 CV', price: '30 000 €', category: 'JDM', weight: 1300, unitsProduced: '15 000' },
-  { id: 65, brand: 'Nissan', model: 'R33 GTS-T', year: 1995, topSpeed: 250, acceleration: 5.8, engine: '2.0L 4 cylindres Turbo', power: '280 CV', price: '35,000 €', category: 'Sportive', weight: 1400, unitsProduced: 2000, images: nissanImages["r33gtst"] },
+  { id: 65, brand: 'Nissan', model: 'Skyline R33 GTS25t Type M (ECR33)', year: 1995, acceleration: 6, topSpeed: 180, referenceVersion: 'Type M à boîte manuelle', unitsProduced: 60000, estimatedProduction: true, productionSource: 'https://fitment.tokyo/en/jdm-archive/vehicles/nissan-skyline-ecr33', engine: '2,5 L 6 cylindres en ligne turbo (RB25DET)', power: '250 ch', price: '35 000 €', category: 'Sportive', weight: 1370, images: nissanImages["r33gtst"], source: 'https://toyota.jp/ucar/catalog/brand-NISSAN/car-SKYLINE/199501/1501508/' },
   { id: 948, brand: 'Nissan', model: 'Skyline GT-R R34', year: 1999, topSpeed: 266, acceleration: 4.9, images: nissanImages["skylineGtrR34"], engine: '2.6L Twin-Turbo Inline-6', power: '280 CV', price: '180 000 €', category: 'Coupé Sportif', weight: 1560, unitsProduced: '11 578' },
   { id: 949, brand: 'Nissan', model: 'Skyline GT-T R34 Sedan', year: 1999, topSpeed: 250, acceleration: 5.8, images: nissanImages["skylineGttR34Sedan"], engine: '2.5L Turbo Inline-6', power: '280 CV', price: '65 000 €', category: 'Berline Sportive', weight: 1450, unitsProduced: '67000' },
   { id: 950, brand: 'Nissan', model: 'Skyline 25GT-T Sedan', year: 1999, topSpeed: 250, acceleration: 5.9, images: nissanImages["skyline25gttSedan"], engine: '2.5L Turbo Inline-6', power: '280 CV', price: '60 000 €', category: 'Berline Sportive', weight: 1420, unitsProduced: '67000' },
@@ -355,7 +357,7 @@ const cars = [
   { id: 996, brand: 'McLaren', model: '570S Spider', year: 2018, topSpeed: 328, acceleration: 3.2, images: mclarenImages["570sSpider"], engine: '3.8L Twin-Turbo V8', power: '570 CV', price: '180 000 €', category: 'Spider Supercar', weight: 1498, unitsProduced: '3500' },
   { id: 107, brand: 'McLaren', model: '570GT', year: 2018, topSpeed: 328, acceleration: 3.4, images: mclarenImages["570gt"], engine: 'V8 Twin-Turbo', power: '570 CV', price: '195 000 €', category: 'Grand Tourer', weight: 1450, unitsProduced: '1 500' },
   { id: 108, brand: 'McLaren', model: '675LT Spider', year: 2016, topSpeed: 330, acceleration: 2.9, images: mclarenImages["675ltspider"], engine: 'V8 Twin-Turbo', power: '675 CV', price: '350 000 €', category: 'Supercar', weight: 1370, unitsProduced: 500 },
-  { id: 109, brand: 'McLaren', model: '720S', year: 2020, topSpeed: 341, acceleration: 2.9, images: mclarenImages["720s"], engine: 'V8 Twin-Turbo', power: '720 CV', price: '300 000 €', category: 'Supercar', weight: 1419, unitsProduced: '2 500' },
+  { id: 109, brand: 'McLaren', model: '720S Coupé', year: 2020, topSpeed: 341, acceleration: 2.9, images: mclarenImages["720s"], engine: 'V8 Twin-Turbo', power: '720 CV', price: '300 000 €', category: 'Supercar', weight: 1419, unitsProduced: '2 500' },
   { id: 110, brand: 'McLaren', model: 'Senna', year: 2018, topSpeed: 340, acceleration: 2.8, images: mclarenImages["senna"], engine: 'V8 Twin-Turbo', power: '800 CV', price: '1 200 000 €', category: 'Hypercar', weight: 1198, unitsProduced: 500 },
   { id: 920, brand: 'McLaren', model: 'P1', year: 2014, topSpeed: 350, acceleration: 2.8, images: mclarenImages["p1"], engine: '3.8L Twin-Turbo V8 Hybrid', power: '916 CV', price: '2 000 000 €', category: 'Hypercar', weight: 1490, unitsProduced: '375' },
   { id: 921, brand: 'McLaren', model: 'Artura', year: 2025, topSpeed: 330, acceleration: 3.0, images: mclarenImages["artura"], engine: '3.0L Twin-Turbo V6 Hybrid', power: '700 CV', price: '250 000 €', category: 'Supercar', weight: 1498, unitsProduced: '4000' },
@@ -465,7 +467,7 @@ const cars = [
   { id: 915, brand: 'Mercedes-AMG', model: 'GT 63 APXGP Edition', year: 2026, topSpeed: 315, acceleration: 3.2, images: mercedesImages["gt63ApxgpEdition"], engine: '4.0L Twin-Turbo V8 Hybrid', power: '843 CV', price: '350 000 €', category: 'Coupé Sportif', weight: 2195, unitsProduced: '52' },
   { id: 967, brand: 'Mercedes-AMG', model: 'PureSpeed', year: 2025, topSpeed: 315, acceleration: 3.6, images: mercedesImages["pureSpeed"], engine: '4.0L Twin-Turbo V8', power: '585 CV', price: '450 000 €', category: 'Speedster', weight: 1790, unitsProduced: '250' },
   { id: 916, brand: 'Mercedes-AMG', model: 'S 65 V222 Final Edition', year: 2020, topSpeed: 300, acceleration: 4.1, images: mercedesImages["s65V222FinalEdition"], engine: '6.0L Twin-Turbo V12', power: '630 CV', price: '420 000 €', category: 'Berline Ultra-Luxe', weight: 2250, unitsProduced: '130' },
-  { id: 1010, brand: 'Mercedes-AMG', model: 'G 63 AMG (W463A)', year: 2023, topSpeed: 240, acceleration: 4.5, images: mercedesImages["g63AmgW463A"], engine: '4.0L Twin-Turbo V8', power: '585 CV', price: '220 000 €', category: 'SUV Off-Road Luxe', weight: 2560, unitsProduced: '50000' },
+  { id: 1010, brand: 'Mercedes-AMG', model: 'G 63 (W463A)', year: 2023, topSpeed: 240, acceleration: 4.5, images: mercedesImages["g63AmgW463A"], engine: '4.0L Twin-Turbo V8', power: '585 CV', price: '220 000 €', category: 'SUV Off-Road Luxe', weight: 2560, unitsProduced: '50000' },
   { id: 1011, brand: 'Mercedes-AMG', model: 'G 63 AMG (W463)', year: 2016, topSpeed: 210, acceleration: 5.4, images: mercedesImages["g63AmgW463"], engine: '5.5L Twin-Turbo V8', power: '571 CV', price: '120 000 €', category: 'SUV Off-Road Luxe', weight: 2550, unitsProduced: '20000' },
   { id: 714, brand: "Mercedes", model: "CLA 250 AMG", year: 2021, topSpeed: 250, acceleration: 6.3, images: mercedesImages["cla250amg"], engine: "2.0L I4 Turbo", power: "224 ch", price: "48 000 €", category: "Berline Sport", weight: 1505, unitsProduced: "85 000" },
   { id: 726, brand: 'Mercedes-AMG', model: 'G 63 (W463)', year: 2016, topSpeed: 210, acceleration: 5.4, images: mercedesImages["g63W463"], engine: '5.5L Twin-Turbo V8', power: '571 CV', price: '120 000 €', category: 'SUV Off-Road Luxe', weight: 2550, unitsProduced: '20000' },
@@ -672,7 +674,7 @@ const cars = [
   { id: 280, brand: 'BMW', model: 'Série 8 Gran Coupé', year: 2022, topSpeed: 305, acceleration: 3.2, images: bmwImages["m8"], engine: '4.4L V8 Bi-Turbo', power: '625 ch', price: '160 000 €', category: 'Coupé Sport', weight: 1900, unitsProduced: '2 000' },
   { id: 281, brand: 'BMW', model: '316i E30', year: 1987, topSpeed: 175, acceleration: 10.5, images: bmwImages["316ie30"], engine: '1.6L I4', power: '102 ch', price: '18 000 €', category: 'Berline Classique', weight: 1030, unitsProduced: '50 000' },
   { id: 282, brand: 'BMW', model: '325e E30', year: 1986, topSpeed: 195, acceleration: 8.8, images: bmwImages["325e30"], engine: '2.5L I6', power: '170 ch', price: '26 000 €', category: 'Berline Classique', weight: 1140, unitsProduced: '47 000' },
-  { id: 858, brand: 'BMW', model: '535i E28', year: 1986, topSpeed: 230, acceleration: 7.5, images: bmwImages["535i_e28"], engine: 'L6 Atmosphérique', power: '218 CV', price: '25 000 €', category: 'Sedan', weight: 1360, unitsProduced: '120000' },
+  { id: 858, brand: 'BMW', model: '535i E28', year: 1986, topSpeed: 225, acceleration: 7.2, images: bmwImages["535i_e28"], engine: 'L6 Atmosphérique', power: '218 CV', price: '25 000 €', category: 'Sedan', weight: 1360, unitsProduced: '120000' },
   { id: 283, brand: 'BMW', model: '325i E46', year: 2003, topSpeed: 240, acceleration: 6.9, images: bmwImages["325ie46"], engine: '2.5L I6', power: '192 ch', price: '30 000 €', category: 'Berline Classique', weight: 1350, unitsProduced: '60 000' },
   { id: 284, brand: 'BMW', model: 'i8', year: 2020, topSpeed: 250, acceleration: 4.4, images: bmwImages["i8"], engine: 'Électrique + 1.5L Turbo I3', power: '374 ch', price: '150 000 €', category: 'Coupé Hybride', weight: 1480, unitsProduced: '10 000' },
   { id: 285, brand: 'BMW', model: 'iX M60', year: 2022, topSpeed: 250, acceleration: 3.8, images: bmwImages["ixm60"], engine: 'Électrique AWD', power: '619 ch', price: '140 000 €', category: 'SUV Électrique', weight: 2600, unitsProduced: '1 500' },
@@ -1331,7 +1333,7 @@ const cars = [
   { id: 850, brand: "Yamaha", model: "YZF-R1", year: 2020, topSpeed: 299, acceleration: 2.7, images: yamahaImages["r1"], engine: "998 cc quatre-cylindres crossplane", power: "200 ch", price: "20 999 €", category: "Superbike", weight: 201, unitsProduced: "12 000" },
 
   // ===== XPeng =====
-  { id: 703, brand: "XPeng", model: "X2", year: 2024, topSpeed: 130, acceleration: 8.0, images: xpengImages["x2"], engine: "Électrique / eVTOL", power: "Non communiqué", price: "150 000 €", category: "Aéronef Personnel", weight: 680, unitsProduced: "Prototype" },
+  { id: 703, brand: "XPeng", model: "X2", year: 2024, topSpeed: 130, acceleration: 8.0, images: xpengImages["x2"], engine: "Électrique / eVTOL", power: "870 ch", estimatedPower: true, powerSource: "https://sustainableskies.org/xpeng-x1-x2-fly-in-china/", price: "150 000 €", category: "Aéronef Personnel", weight: 680, unitsProduced: "Prototype" },
 
   // ===== Ducati =====
   { id: 720, brand: "Ducati", model: "Streetfighter V4 Lamborghini", year: 2023, topSpeed: 300, acceleration: 2.9, images: ducatiImages["streetfighterv4lamborghini"], engine: "1 103 cc V4 Desmosedici Stradale", power: "208 ch", price: "75 000 €", category: "Moto Sport", weight: 191, unitsProduced: "630" },
@@ -1364,5 +1366,23 @@ const cars = [
   { id: 1021, brand: 'Grenville', model: 'Steam Carriage', year: 1875, topSpeed: 24, acceleration: 60.0, images: grenvilleImages["steamCarriage"], engine: 'Steam Engine', power: '3 CV', price: '2 000 000 €', category: 'Véhicule à Vapeur Historique', weight: 2000, unitsProduced: '1' },
 ];
 
-export { cars };
-export default cars;
+// Les WebP du dépôt prennent le relais jusqu’à la publication sur OVH.
+const localPhotos = import.meta.env?.DEV && import.meta.env?.LOCAL_PHOTOS;
+const baseUrl = import.meta.env?.BASE_URL ?? "/mycargallery/";
+for (const { id, images, spec } of additions) {
+    const urls = published ? images : images.map(path => baseUrl + (localPhotos
+      ? path
+      : path.replace("photo-staging/", "previews/validated/").replace(/\.jpeg$/, ".webp")));
+    const existing = cars.find(car => car.id === id);
+    if (existing && !spec) {
+      existing.images = [...new Set([...existing.images, ...urls])];
+    } else if (!existing && spec) {
+      cars.push({ id, ...spec, images: urls });
+    } else {
+      throw new Error("Conflit de fiche pour l’identifiant " + id);
+    }
+}
+
+const catalogue = cars.map(catalogueCar);
+export { catalogue as cars };
+export default catalogue;

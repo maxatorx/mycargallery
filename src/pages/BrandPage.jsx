@@ -1,3 +1,7 @@
+import { speedUnit } from "../utils/speed.js";
+import { localCars } from "../utils/catalogueLanguage.js";
+import LanguageSwitch from "../components/LanguageSwitch";
+import { english, tr } from "../utils/language.js";
 import BrandBadge from "../components/BrandBadge";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -14,7 +18,7 @@ export default function BrandPage() {
   const [selectedCar, setSelectedCar] = useState(null);
 
   const brands = useMemo(
-    () => getBrandsFromCars([...cars, ...(user?.cars || [])]),
+    () => getBrandsFromCars([...cars, ...localCars(user?.cars || [])]),
     [user?.cars]
   );
 
@@ -31,8 +35,8 @@ export default function BrandPage() {
       });
     } else {
       setPageSeo({
-        title: "Marque introuvable | MyCarGallery",
-        description: "Cette marque n'existe pas dans le catalogue actuel ou n'a pas encore d'image exploitable.",
+        title: tr("Marque introuvable | MyCarGallery"),
+        description: tr("Cette marque n'existe pas dans le catalogue actuel ou n'a pas encore d'image exploitable."),
         pathname: "/brands",
         robots: "noindex,follow",
       });
@@ -51,11 +55,11 @@ export default function BrandPage() {
       <main style={{ minHeight: "100vh", padding: "64px 20px", color: "var(--text-primary)" }}>
         <div style={{ maxWidth: "900px", margin: "0 auto" }}>
           <Link to="/brands" style={{ color: "var(--bronze)", textDecoration: "none", fontWeight: "700" }}>
-            ← Retour aux marques
+            {tr("← Retour aux marques")}
           </Link>
-          <h1 style={{ margin: "20px 0 12px", fontFamily: "inherit" }}>Marque introuvable</h1>
+          <h1 style={{ margin: "20px 0 12px", fontFamily: "inherit" }}>{tr("Marque introuvable")}</h1>
           <p style={{ color: "var(--text-secondary)" }}>
-            Cette marque n'existe pas dans le catalogue actuel ou n'a pas encore d'image exploitable.
+            {tr("Cette marque n'existe pas dans le catalogue actuel ou n'a pas encore d'image exploitable.")}
           </p>
         </div>
       </main>
@@ -63,15 +67,15 @@ export default function BrandPage() {
   }
 
   const heroStats = [
-    { label: "Modeles", value: brand.knownModelCount ?? "N/A" },
-    { label: "Periode", value: brand.yearMin && brand.yearMax ? `${brand.yearMin} - ${brand.yearMax}` : "N/A" },
-    { label: "Vitesse max", value: brand.maxTopSpeed ? `${brand.maxTopSpeed} km/h` : "N/A" },
+    { label: tr("Modeles"), value: brand.knownModelCount ?? "N/A" },
+    { label: tr("Periode"), value: brand.yearMin && brand.yearMax ? `${brand.yearMin} - ${brand.yearMax}` : "N/A" },
+    { label: tr("Vitesse max"), value: brand.maxTopSpeed ? `${brand.maxTopSpeed} ${speedUnit}` : "N/A" },
   ];
 
   const quickFacts = [
-    { label: "Pays", value: brand.country || "N/A" },
-    { label: "Fondation", value: brand.founded || "N/A" },
-    { label: "Categories", value: brand.categories.length },
+    { label: english ? "Country" : "Pays", value: brand.country || "N/A" },
+    { label: tr("Fondation"), value: brand.founded || "N/A" },
+    { label: tr("Categories"), value: brand.categories.length },
   ];
 
   return (
@@ -94,7 +98,7 @@ export default function BrandPage() {
                 letterSpacing: "0.02em",
               }}
             >
-              ← Toutes les marques
+              {tr("← Toutes les marques")}
             </Link>
             <Link
               to="/"
@@ -108,8 +112,9 @@ export default function BrandPage() {
                 boxShadow: "0 10px 20px rgba(0,0,0,0.18)",
               }}
             >
-              Retour à l’accueil
+              {tr("Retour à l’accueil")}
             </Link>
+              <LanguageSwitch />
           </div>
 
           <section
@@ -137,7 +142,7 @@ export default function BrandPage() {
               <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", minWidth: 0 }}>
                 <div>
                   <p style={{ margin: "0 0 12px", color: "rgba(255,255,255,0.75)", letterSpacing: "0.16em", textTransform: "uppercase", fontSize: "0.78rem" }}>
-                    Page marque
+                    {tr("Page marque")}
                   </p>
                   <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap", marginBottom: "14px" }}>
                     <BrandBadge brand={brand} large />
@@ -146,8 +151,8 @@ export default function BrandPage() {
                         {brand.name}
                       </h1>
                       <p style={{ margin: "10px 0 0", color: "rgba(255,255,255,0.78)", fontSize: "1rem" }}>
-                        {brand.country ? `${brand.country}` : "Origine non renseignée"}
-                        {brand.founded ? ` • Depuis ${brand.founded}` : ""}
+                        {brand.country ? `${brand.country}` : tr("Origine non renseignée")}
+                        {brand.founded ? ` ${tr("• Depuis")} ${brand.founded}` : ""}
                       </p>
                     </div>
                   </div>
@@ -217,7 +222,7 @@ export default function BrandPage() {
                   }}
                 >
                   <p style={{ margin: "0 0 12px", color: "rgba(255,255,255,0.74)", textTransform: "uppercase", letterSpacing: "0.1em", fontSize: "0.8rem" }}>
-                    Fiche rapide
+                    {tr("Fiche rapide")}
                   </p>
                   {quickFacts.map((fact, index) => (
                     <div
@@ -274,11 +279,13 @@ export default function BrandPage() {
                   Collection {brand.name}
                 </p>
                 <h2 style={{ margin: 0, fontFamily: "inherit", fontSize: "2.1rem" }}>
-                  Vehicules de la marque
+                  {tr("Vehicules de la marque")}
                 </h2>
               </div>
               <p style={{ margin: 0, color: "var(--text-secondary)", maxWidth: "460px", lineHeight: 1.6 }}>
-                Une selection de {brand.modelCount} vehicule{brand.modelCount > 1 ? "s" : ""} consultable{brand.modelCount > 1 ? "s" : ""} en fiche detail pour explorer l'univers {brand.name}.
+                {english
+                  ? "Explore the " + brand.name + " collection in photos and specifications."
+                  : "Une sélection de " + brand.modelCount + (brand.modelCount > 1 ? " véhicules" : " véhicule") + " pour explorer l’univers " + brand.name + "."}
               </p>
             </div>
 
@@ -322,7 +329,7 @@ export default function BrandPage() {
                   <figcaption>
                     <span style={{ display: "block", fontSize: "1.1rem" }}>{car.brand} {car.model}</span>
                     <span style={{ display: "block", marginTop: "8px", color: "var(--text-secondary)", fontSize: "0.94rem", fontWeight: "600", letterSpacing: 0 }}>
-                      {car.category} • {car.topSpeed ? `${car.topSpeed} km/h` : "N/A"}
+                      {car.category} • {car.topSpeed ? `${car.topSpeed} ${speedUnit}` : "N/A"}
                     </span>
                   </figcaption>
                 </figure>

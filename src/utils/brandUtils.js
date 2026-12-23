@@ -1,3 +1,6 @@
+import { speedUnit } from "./speed.js";
+import brandDescriptions from "../data/brandDescriptions.en.js";
+import { english, tr } from "./language.js";
 import { hasValidImages, withValidImages } from "./imageUtils";
 import { getBrandMeta } from "../data/brandsMeta";
 import { brandKnownModelCounts } from "../data/brandKnownModelCounts";
@@ -233,7 +236,7 @@ function buildGeneratedBrandSignature(brand) {
     ? `dans cette selection ${brand.yearMin}-${brand.yearMax}`
     : "dans cette selection";
   const fastestLabel = brand.fastestCar
-    ? `${brand.fastestCar.model} donne le ton a ${brand.fastestCar.topSpeed} km/h`
+    ? `${brand.fastestCar.model} donne le ton a ${brand.fastestCar.topSpeed} ${speedUnit}`
     : "chaque modele garde sa propre cadence";
   const catalogLabel = brand.modelCount > 1
     ? `${brand.modelCount} vehicules presents dans la galerie`
@@ -426,8 +429,9 @@ export function getBrandsFromCars(allCars) {
       return {
         ...brand,
         ...meta,
-        description: meta.description || buildGeneratedBrandDescription(brandSummary),
-        signature: meta.signature || buildGeneratedBrandSignature(brandSummary),
+        country: tr(meta.country),
+        description: english ? englishBrandDescription(brandSummary) : meta.description || buildGeneratedBrandDescription(brandSummary),
+        signature: english ? englishBrandSignature(brandSummary) : meta.signature || buildGeneratedBrandSignature(brandSummary),
         knownModelCount,
         coverImage: brand.cars[0]?.images?.[0] || null,
         modelCount: brand.cars.length,
@@ -452,4 +456,22 @@ export function setDocumentFavicon(href) {
 
   link.removeAttribute("type");
   link.setAttribute("href", iconHref);
+}
+
+function englishBrandDescription({ name, slug, cars }) {
+  if (brandDescriptions[slug]) return brandDescriptions[slug];
+  const models = cars.slice(0, 3).map(car => car.model);
+  const examples = new Intl.ListFormat("en-GB").format(models);
+  return cars.length === 1
+    ? "Explore the " + name + " " + examples + " in photographs and specifications."
+    : "The " + name + " collection features the " + examples + ".";
+}
+
+function englishBrandSignature({ name, cars, fastestCar }) {
+  const first = cars.reduce((a, b) => a.year < b.year ? a : b);
+  const latest = cars.reduce((a, b) => a.year > b.year ? a : b);
+  const highlights = first.year < latest.year
+    ? "The collection spans the " + first.year + " " + first.model + " through to the " + latest.year + " " + latest.model + "."
+    : "Explore the " + first.year + " " + name + " " + first.model + " in photos.";
+  return fastestCar?.topSpeed ? highlights + " The " + fastestCar.model + " reaches " + fastestCar.topSpeed + " " + speedUnit + "." : highlights;
 }

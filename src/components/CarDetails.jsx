@@ -1,4 +1,8 @@
+import { formatWeight } from "../utils/weight.js";
+import { speedUnit, displaySpeed } from "../utils/speed.js";
+import { numberLocale, tr } from "../utils/language.js";
 import { Thumb, Insights } from "./Insights";
+import "./experience.css";
 import { getBrandMeta } from "../data/brandsMeta";
 import { FiMaximize } from "react-icons/fi";
 import { Share } from "./Collection";
@@ -202,10 +206,10 @@ function scoreRecommendedCar(candidate, target) {
   ]);
 
   score += addRangeScore(candidate.topSpeed, target.topSpeed, [
-    { max: 10, score: 14 },
-    { max: 25, score: 10 },
-    { max: 45, score: 6 },
-    { max: 70, score: 3 },
+    { max: displaySpeed(10), score: 14 },
+    { max: displaySpeed(25), score: 10 },
+    { max: displaySpeed(45), score: 6 },
+    { max: displaySpeed(70), score: 3 },
   ]);
 
   score += addRangeScore(candidate.acceleration, target.acceleration, [
@@ -565,33 +569,36 @@ export default function CarDetails({
     handleTouchCancel();
   };
 
+  const production = /^(conversion )?unique$/i.test(car.unitsProduced)
+    ? 1
+    : car.unitsProduced;
   const infoItems = [
-    { icon: <FaCalendarAlt />, label: "Année", value: car.year },
-    { icon: <FaCogs />, label: "Moteur", value: car.engine },
-    { icon: <FaBolt />, label: "Puissance", value: car.power },
+    { icon: <FaCalendarAlt />, label: tr("Année"), value: car.year },
+    { icon: <FaCogs />, label: tr("Moteur"), value: car.engine },
+    { icon: <FaBolt />, label: tr("Puissance"), value: car.power },
     {
       icon: <FaTachometerAlt />,
-      label: "0-100 km/h",
-      value: car.acceleration + "s",
+      label: tr("0–100 km/h"),
+      value: car.acceleration ? car.acceleration.toLocaleString(numberLocale) + " s" : null,
     },
     {
       icon: <FaTachometerAlt />,
-      label: "Vitesse max",
-      value: car.topSpeed + " km/h",
+      label: tr("Vitesse max"),
+      value: car.topSpeed ? car.topSpeed + " " + speedUnit : null,
     },
-    { icon: <FaDollarSign />, label: "Prix", value: car.price },
+    { icon: <FaDollarSign />, label: tr("Prix"), value: car.price },
     car.weight
-      ? { icon: <FaWeight />, label: "Poids", value: car.weight + " kg" }
+      ? { icon: <FaWeight />, label: car.weightLabel || tr("Poids"), value: formatWeight(car.weight) }
       : null,
-    car.unitsProduced
+    /\d/.test(production)
       ? {
           icon: <FaCarSide />,
-          label: "Unités produites",
-          value: car.unitsProduced,
+          label: tr("Unités produites"),
+          value: production.toLocaleString(numberLocale),
         }
       : null,
-    { icon: <FaCarSide />, label: "Catégorie", value: car.category },
-  ].filter(Boolean);
+    { icon: <FaCarSide />, label: tr("Catégorie"), value: car.category },
+  ].filter(item=>item?.value);
 
   const recommendedCars = useMemo(() => {
     const availableCars = [...cars, ...(user?.cars || [])];
@@ -656,7 +663,7 @@ export default function CarDetails({
         <button
           className="back-to-home"
           autoFocus
-          aria-label="Fermer"
+          aria-label={tr("Fermer")}
           onClick={onBack}
         >
           ×
@@ -665,7 +672,7 @@ export default function CarDetails({
         {/* ❤️ Favoris en haut à gauche */}
         {(user || favoriteAction) && (
           <button
-            aria-label="Favori"
+            aria-label={tr("Favori")}
             aria-pressed={saved ?? isFavorite}
             onClick={favoriteAction || (() => toggleFavorite(car))}
             style={{
@@ -695,7 +702,7 @@ export default function CarDetails({
               to={`/brands/${getCanonicalBrandSlug(car.brand)}`}
               className="brand-page-link"
             >
-              Explorer l'univers {car.brand}
+              {tr("Explorer l'univers")} {car.brand}
             </Link>
           </div>
         </div>
@@ -750,14 +757,14 @@ export default function CarDetails({
           )}
           {available.length > 1 && onSelectCar && (
             <div className="browseCars">
-              <button onClick={() => browse(-1)}>← Modèle</button>
-              <button onClick={() => browse(1)}>Modèle →</button>
+              <button onClick={() => browse(-1)}>{tr("← Modèle")}</button>
+              <button onClick={() => browse(1)}>{tr("Modèle →")}</button>
             </div>
           )}
-          <div className="image-zoom-controls" aria-label="Zoom image">
+          <div className="image-zoom-controls" aria-label={tr("Zoom image")}>
             {document.fullscreenEnabled && (
               <button
-                aria-label="Plein écran"
+                aria-label={tr("Plein écran")}
                 onClick={() =>
                   document.fullscreenElement
                     ? document.exitFullscreen()
@@ -771,7 +778,7 @@ export default function CarDetails({
               type="button"
               onClick={zoomOutImage}
               disabled={imageZoom <= minImageZoom}
-              aria-label="Dézoomer l'image"
+              aria-label={tr("Dézoomer l'image")}
             >
               −
             </button>
@@ -779,7 +786,7 @@ export default function CarDetails({
               type="button"
               onClick={zoomInImage}
               disabled={imageZoom >= maxImageZoom}
-              aria-label="Zoomer l'image"
+              aria-label={tr("Zoomer l'image")}
             >
               +
             </button>
@@ -808,7 +815,7 @@ export default function CarDetails({
 
         <Insights car={car} index={currentSlide} open={onSelectCar} />
         {typeof children === "function" ? children(currentSlide) : children}
-        {/* Infos voiture */}
+{/* Infos voiture */}
         <div className="info-magazine">
           {infoItems.map((item, index) => (
             <div key={index} className="info-magazine-item">
@@ -824,7 +831,7 @@ export default function CarDetails({
         {/* Section des voitures recommandées */}
         {recommendedCars.length > 0 && (
           <div className="recommended-section">
-            <h3 className="recommended-title">VOITURES SIMILAIRES</h3>
+            <h3 className="recommended-title">{tr("VOITURES SIMILAIRES")}</h3>
             <div className="recommended-cars">
               {recommendedCars.map((recCar) => (
                 <figure

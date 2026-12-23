@@ -1,3 +1,4 @@
+import { tr } from "../../utils/language.js";
 import { useState } from "react";
 
 export default function RegisterModal({ onClose, onOpenLogin }) {
@@ -9,7 +10,7 @@ export default function RegisterModal({ onClose, onOpenLogin }) {
 
   function handleSubmit(e) {
     e.preventDefault();
-    alert("Inscription simulée. Aucun compte en ligne n’a été créé.");
+    alert(tr("Inscription simulée. Aucun compte en ligne n’a été créé."));
     onClose();
   }
 
@@ -99,8 +100,8 @@ export default function RegisterModal({ onClose, onOpenLogin }) {
             letterSpacing: "1px",
             textShadow: "0 2px 4px rgba(0,0,0,0.1)",
           }}>
-            Créer un compte
-          </h2><small>Inscription de démonstration. Utilise des données fictives.</small>
+            {tr("Créer un compte")}
+          </h2><small>{tr("Inscription de démonstration. Utilise des données fictives.")}</small>
 
           {/* Username */}
           <div style={{ display: "flex", flexDirection: "column" }}>
@@ -110,14 +111,14 @@ export default function RegisterModal({ onClose, onOpenLogin }) {
               color: "#3a2a17",
               fontSize: "1rem",
             }}>
-              Nom d'utilisateur
+              {tr("Nom d'utilisateur")}
             </label>
             <input
               type="text"
               value={form.username}
               onChange={(e) => setForm({ ...form, username: e.target.value })}
               required
-              placeholder="Votre pseudo"
+              placeholder={tr("Votre pseudo")}
               style={{
                 padding: "0.9rem 1.2rem",
                 borderRadius: "12px",
@@ -157,7 +158,7 @@ export default function RegisterModal({ onClose, onOpenLogin }) {
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               required
-              placeholder="votre@email.com"
+              placeholder={tr("votre@email.com")}
               style={{
                 padding: "0.9rem 1.2rem",
                 borderRadius: "12px",
@@ -190,7 +191,7 @@ export default function RegisterModal({ onClose, onOpenLogin }) {
               color: "#3a2a17",
               fontSize: "1rem",
             }}>
-              Mot de passe
+              {tr("Mot de passe")}
             </label>
             <input
               type="password"
@@ -250,7 +251,7 @@ export default function RegisterModal({ onClose, onOpenLogin }) {
               e.currentTarget.style.boxShadow = "0 4px 15px rgba(0,0,0,0.2)";
             }}
           >
-            S'inscrire
+            {tr("S'inscrire")}
           </button>
 
           {/* Lien vers Login */}
@@ -260,7 +261,7 @@ export default function RegisterModal({ onClose, onOpenLogin }) {
             fontSize: "0.95rem",
             marginTop: "0.5rem",
           }}>
-            Déjà un compte ?{" "}
+            {tr("Déjà un compte ?")}{" "}
             <span
               onClick={() => {
                 onClose();
@@ -283,7 +284,7 @@ export default function RegisterModal({ onClose, onOpenLogin }) {
                 e.currentTarget.style.borderBottomColor = "#b2793f";
               }}
             >
-              Connectez-vous ici
+              {tr("Connectez-vous ici")}
             </span>
           </p>
         </form>

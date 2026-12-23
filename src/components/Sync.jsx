@@ -1,4 +1,5 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { tr } from "../utils/language.js";
+import { useEffect, useRef, useState } from "react";
 import { useUser } from "../context/UserContext";
 import cars from "../data/cars";
 
@@ -54,7 +55,7 @@ export default function Sync({ prefs, favorites, save }) {
     const incoming = decode(raw);
     if (
       !confirm(
-        "Remplacer les favoris du catalogue, le carnet, les scores et l’historique de ce navigateur par ceux du fichier ?",
+        tr("Remplacer les favoris du catalogue, le carnet, les scores et l’historique de ce navigateur par ceux du fichier ?"),
       )
     )
       return false;
@@ -68,7 +69,7 @@ export default function Sync({ prefs, favorites, save }) {
       });
     save((old) => ({ ...old, ...incoming }));
     previous.current = raw;
-    status("Données importées.");
+    status(tr("Données importées."));
     return true;
   }
   async function connect() {
@@ -82,7 +83,7 @@ export default function Sync({ prefs, favorites, save }) {
         ],
       });
       if ((await file.requestPermission({ mode: "readwrite" })) !== "granted") {
-        status("Autorisation de lecture et écriture nécessaire.");
+        status(tr("Autorisation de lecture et écriture nécessaire."));
         return;
       }
       const raw = await (await file.getFile()).text();
@@ -90,7 +91,7 @@ export default function Sync({ prefs, favorites, save }) {
       previous.current = raw;
       link(file);
     } catch (e) {
-      if (e.name !== "AbortError") status("Impossible de lire ce fichier.");
+      if (e.name !== "AbortError") status(tr("Impossible de lire ce fichier."));
     }
   }
   useEffect(() => {
@@ -106,7 +107,7 @@ export default function Sync({ prefs, favorites, save }) {
           if (snapshot !== previous.current || !restore(other)) {
             link(null);
             status(
-              "Fichier modifié ailleurs. Liaison suspendue pour éviter un écrasement.",
+              tr("Fichier modifié ailleurs. Liaison suspendue pour éviter un écrasement."),
             );
           }
         } else if (snapshot !== previous.current) {
@@ -114,11 +115,11 @@ export default function Sync({ prefs, favorites, save }) {
           await writer.write(snapshot);
           await writer.close();
           previous.current = snapshot;
-          status("Fichier mis à jour.");
+          status(tr("Fichier mis à jour."));
         }
       } catch {
         link(null);
-        status("Liaison interrompue. Vérifie les droits du fichier.");
+        status(tr("Liaison interrompue. Vérifie les droits du fichier."));
       } finally {
         busy.current = false;
       }
@@ -132,13 +133,10 @@ export default function Sync({ prefs, favorites, save }) {
   return (
     <details className="sync">
       <summary>
-        Sauvegarde et synchronisation {handle ? "· active" : ""}
+        {tr("Sauvegarde et synchronisation")} {handle ? "· active" : ""}
       </summary>
       <p>
-        Enregistre ce fichier privé dans ton dossier synchronisé. Il contient
-        tes favoris du catalogue, tes notes et lieux, ton historique et tes
-        scores. Relie le même fichier dans chaque navigateur compatible. La
-        liaison dure tant que cette page reste ouverte.
+        {tr("Enregistre ce fichier privé dans ton dossier synchronisé. Il contient tes favoris du catalogue, tes notes et lieux, ton historique et tes scores. Relie le même fichier dans chaque navigateur compatible. La liaison dure tant que cette page reste ouverte.")}
       </p>
       <a
         download="MyCarGallery.json"
@@ -146,16 +144,16 @@ export default function Sync({ prefs, favorites, save }) {
           "data:application/json;charset=utf-8," + encodeURIComponent(snapshot)
         }
       >
-        Exporter
+        {tr("Exporter")}
       </a>
       {window.showOpenFilePicker && (
         <button onClick={handle ? () => link(null) : connect}>
-          {handle ? "Déconnecter" : "Relier un fichier"}
+          {handle ? tr("Déconnecter") : tr("Relier un fichier")}
         </button>
       )}
       {!handle && (
         <label>
-          Importer{" "}
+          {tr("Importer")}{" "}
           <input
             type="file"
             accept=".json"
@@ -163,7 +161,7 @@ export default function Sync({ prefs, favorites, save }) {
               try {
                 restore(await e.target.files[0].text());
               } catch {
-                status("Sauvegarde invalide.");
+                status(tr("Sauvegarde invalide."));
               }
             }}
           />

@@ -1,17 +1,20 @@
+import { formatWeight } from "../utils/weight.js";
+import { speedUnit } from "../utils/speed.js";
+import { tr } from "../utils/language.js";
 import { Race } from "./Insights";
 import { useEffect, useState } from "react";
 import { FiX } from "react-icons/fi";
 import { Share } from "./Collection";
 
 const rows = [
-  ["year", "Année"],
-  ["engine", "Moteur"],
-  ["power", "Puissance", "", 1],
-  ["acceleration", "0–100 km/h", " s", -1],
-  ["topSpeed", "Vitesse max.", " km/h", 1],
-  ["weight", "Poids", " kg", -1],
-  ["price", "Prix"],
-  ["category", "Catégorie"],
+  ["year", tr("Année")],
+  ["engine", tr("Moteur")],
+  ["power", tr("Puissance"), "", 1],
+  ["acceleration", tr("0–100 km/h"), " s", -1],
+  ["topSpeed", tr("Vitesse max."), " " + speedUnit, 1],
+  ["weight", tr("Poids"), "", -1],
+  ["price", tr("Prix")],
+  ["category", tr("Catégorie")],
   ["unitsProduced", "Production"],
 ];
 const colors = ["#efb36c", "#7acced", "#be9cff"];
@@ -42,11 +45,11 @@ function Radar({ cars }) {
   }
   return (
     <details>
-      <summary>Graphique des performances</summary>
+      <summary>{tr("Graphique des performances")}</summary>
       <svg
         viewBox="0 0 360 245"
         role="img"
-        aria-label="Comparaison relative des quatre performances"
+        aria-label={tr("Comparaison relative des quatre performances")}
       >
         {[0.25, 0.5, 0.75, 1].map((n) => (
           <polygon
@@ -68,22 +71,21 @@ function Radar({ cars }) {
         ))}
         <g fill="white" textAnchor="middle" fontSize="12">
           <text x="180" y="18">
-            Puissance
+            {tr("Puissance")}
           </text>
           <text x="315" y="124">
             0–100
           </text>
           <text x="180" y="230">
-            Vitesse max.
+            {tr("Vitesse max.")}
           </text>
           <text x="44" y="124">
-            Légèreté
+            {tr("Légèreté")}
           </text>
         </g>
       </svg>
       <p>
-        Chaque axe est calculé par rapport au meilleur résultat de la sélection.
-        Un temps court et un poids faible sont favorisés.
+        {tr("Chaque axe est calculé par rapport au meilleur résultat de la sélection. Un temps court et un poids faible sont favorisés.")}
       </p>
     </details>
   );
@@ -104,12 +106,12 @@ export default function ComparatorModal({ cars, onClose, onRemoveCar }) {
         className="comparison"
         role="dialog"
         aria-modal="true"
-        aria-label="Comparateur"
+        aria-label={tr("Comparateur")}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="diff">
-          <h2>Comparateur</h2>
-          <button autoFocus onClick={onClose} aria-label="Fermer">
+          <h2>{tr("Comparateur")}</h2>
+          <button autoFocus onClick={onClose} aria-label={tr("Fermer")}>
             <FiX />
           </button>
         </div>
@@ -120,7 +122,7 @@ export default function ComparatorModal({ cars, onClose, onRemoveCar }) {
               checked={different}
               onChange={(e) => set(e.target.checked)}
             />{" "}
-            Différences uniquement
+            {tr("Différences uniquement")}
           </label>
           <Share query={"compare=" + cars.map((c) => c.id).join(",")} />
         </div>
@@ -128,13 +130,13 @@ export default function ComparatorModal({ cars, onClose, onRemoveCar }) {
           <table>
             <thead>
               <tr>
-                <th>Modèles</th>
+                <th>{tr("Modèles")}</th>
                 {cars.map((c, i) => (
                   <th key={c.id} style={{ color: colors[i] }}>
                     <div>
                       <img src={c.images[0]} alt="" />
                       <button
-                        aria-label={"Retirer " + c.model}
+                        aria-label={tr("Retirer ") + c.model}
                         onClick={() => onRemoveCar(c.id)}
                       >
                         <FiX />
@@ -159,7 +161,7 @@ export default function ComparatorModal({ cars, onClose, onRemoveCar }) {
                       <th scope="row">{label}</th>
                       {cars.map((c, i) => (
                         <td key={c.id}>
-                          {c[k] ? c[k] + unit : "—"}
+                          {c[k] ? (k === "weight" ? formatWeight(c[k]) : c[k] + unit) : "—"}
                           {values[i] && (
                             <div className="track">
                               <div
@@ -172,7 +174,7 @@ export default function ComparatorModal({ cars, onClose, onRemoveCar }) {
                           )}
                           {values[i] === 1 &&
                             values.some((v) => v && v < 1) && (
-                              <small>Meilleur</small>
+                              <small>{tr("Meilleur")}</small>
                             )}
                         </td>
                       ))}

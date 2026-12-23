@@ -1,3 +1,4 @@
+import { tr } from "../../utils/language.js";
 import { useUser } from "../../context/UserContext";
 import { useTheme } from "../../context/ThemeContext";
 import LazyImage from "../LazyImage";
@@ -79,7 +80,7 @@ export default function DashboardModal({ onClose, onSelectCar }) {
             alignItems: "center",
             gap: "0.5rem"
           }}>
-            <FaUser /> Tableau de bord
+            <FaUser /> {tr("Tableau de bord")}
           </h2>
           
           {/* Boutons thème et déconnexion */}
@@ -110,7 +111,7 @@ export default function DashboardModal({ onClose, onSelectCar }) {
                 e.currentTarget.style.transform = "scale(1)";
                 e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.1)";
               }}
-              title={theme === 'light' ? 'Passer en mode sombre' : 'Passer en mode clair'}
+              title={theme === 'light' ? tr("Passer en mode sombre") : tr("Passer en mode clair")}
             >
               {theme === 'light' ? <FaMoon /> : <FaSun />}
             </button>
@@ -118,7 +119,7 @@ export default function DashboardModal({ onClose, onSelectCar }) {
             {/* Bouton déconnexion */}
             <img
               src={logoutIcon}
-              alt="Déconnexion"
+              alt={tr("Déconnexion")}
               onClick={() => {
                 logout();
                 onClose();
@@ -158,7 +159,7 @@ export default function DashboardModal({ onClose, onSelectCar }) {
           }}>
             <div style={{ textAlign: "left" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.5rem", color: theme === 'dark' ? '#aaa' : '#666' }}>
-                <FaUser /> <span style={{ fontWeight: "600" }}>Utilisateur</span>
+                <FaUser /> <span style={{ fontWeight: "600" }}>{tr("Utilisateur")}</span>
               </div>
               <p style={{ margin: 0, fontSize: "1.1rem", fontWeight: "500", color: theme === 'dark' ? '#fff' : 'inherit' }}>{user.username}</p>
             </div>
@@ -172,10 +173,10 @@ export default function DashboardModal({ onClose, onSelectCar }) {
 
             <div style={{ textAlign: "left" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.5rem", color: theme === 'dark' ? '#aaa' : '#666' }}>
-                <FaCalendarAlt /> <span style={{ fontWeight: "600" }}>Inscription</span>
+                <FaCalendarAlt /> <span style={{ fontWeight: "600" }}>{tr("Inscription")}</span>
               </div>
               <p style={{ margin: 0, fontSize: "1.1rem", fontWeight: "500", color: theme === 'dark' ? '#fff' : 'inherit' }}>
-                {new Date(user.registerDate).toLocaleDateString('fr-FR', {
+                {new Date(user.registerDate).toLocaleDateString(tr("fr-FR"), {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric'
@@ -211,7 +212,7 @@ export default function DashboardModal({ onClose, onSelectCar }) {
           }}>
             <FaCar style={{ fontSize: "1.8rem", color: "#ffb74aff", marginBottom: "0.5rem" }} />
             <h3 style={{ margin: "0.5rem 0", fontSize: "1.4rem", color: theme === 'dark' ? '#fff' : 'inherit' }}>{user.cars?.length || 0}</h3>
-            <p style={{ margin: 0, color: theme === 'dark' ? '#aaa' : '#666', fontSize: "0.9rem" }}>Voitures publiées</p>
+            <p style={{ margin: 0, color: theme === 'dark' ? '#aaa' : '#666', fontSize: "0.9rem" }}>{tr("Voitures publiées")}</p>
           </div>
 
           <div style={{
@@ -233,7 +234,7 @@ export default function DashboardModal({ onClose, onSelectCar }) {
           }}>
             <FaHeart style={{ fontSize: "1.8rem", color: "#ff4a6b", marginBottom: "0.5rem" }} />
             <h3 style={{ margin: "0.5rem 0", fontSize: "1.4rem", color: theme === 'dark' ? '#fff' : 'inherit' }}>{visibleFavorites.length}</h3>
-            <p style={{ margin: 0, color: theme === 'dark' ? '#aaa' : '#666', fontSize: "0.9rem" }}>Favoris</p>
+            <p style={{ margin: 0, color: theme === 'dark' ? '#aaa' : '#666', fontSize: "0.9rem" }}>{tr("Favoris")}</p>
           </div>
         </div>
 
@@ -247,7 +248,7 @@ export default function DashboardModal({ onClose, onSelectCar }) {
             gap: "0.5rem",
             fontSize: "1.3rem"
           }}>
-            <FaHeart /> Mes voitures favorites
+            <FaHeart /> {tr("Mes voitures favorites")}
           </h3>
 
           {visibleFavorites.length > 0 ? (
@@ -329,7 +330,7 @@ export default function DashboardModal({ onClose, onSelectCar }) {
                         e.currentTarget.style.background = "rgba(255, 255, 255, 0.8)";
                         e.currentTarget.style.transform = "scale(1)";
                       }}
-                      title="Retirer des favoris"
+                      title={tr("Retirer des favoris")}
                     >
                       ❤️
                     </button>
@@ -368,9 +369,9 @@ export default function DashboardModal({ onClose, onSelectCar }) {
               marginTop: "1rem"
             }}>
               <FaHeart style={{ fontSize: "2rem", color: "#ddd", marginBottom: "0.5rem" }} />
-              <p>Aucune voiture favorite pour le moment.</p>
+              <p>{tr("Aucune voiture favorite pour le moment.")}</p>
               <p style={{ fontSize: "0.9rem", marginTop: "0.5rem" }}>
-                Ajoutez des voitures à vos favoris en cliquant sur ❤️
+                {tr("Ajoutez des voitures à vos favoris en cliquant sur ❤️")}
               </p>
             </div>
           )}
@@ -386,7 +387,7 @@ export default function DashboardModal({ onClose, onSelectCar }) {
           color: theme === 'dark' ? '#aaa' : '#666'
         }}>
           <p style={{ margin: 0 }}>
-            © {new Date().getFullYear()} Tous droits réservés. Développé par{" "}
+            © {new Date().getFullYear()} {tr("Tous droits réservés. Développé par")}{" "}
             <a
               href="https://maxime-delmas.fr/"
               target="_blank"

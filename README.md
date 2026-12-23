@@ -8,6 +8,7 @@ Galerie photographique automobile de **Maxime Delmas**. Explorez la collection p
 
 ## Parcourir la collection
 
+- **Langue et unités** — Le drapeau bascule entre français et anglais. Le bouton EU/US permet de choisir les unités et la devise indépendamment de la langue. Les préférences sont enregistrées dans le navigateur. Les prix en dollars utilisent le taux fixe du 22 décembre 2026, soit 1 € pour 1,069 USD.
 - **Photographies** — Utilisez les flèches du clavier ou balayez l’écran pour changer de cliché. Les réglages de prise de vue s’affichent lorsque les métadonnées EXIF sont disponibles.
 - **Exploration** — Retrouvez un modèle par son nom, sa motorisation ou ses performances. Le tri par production affiche les exemplaires uniques en premier.
 - **Comparateur** — Sélectionnez deux ou trois véhicules pour afficher les écarts, le graphique radar et une simulation simplifiée du 0 à 100 km/h.
@@ -53,10 +54,13 @@ Le site utilise React, React Router et Vite. Fuse.js assure la recherche, D3 et 
 | [src/pages](src/pages) | Galerie et pages des constructeurs |
 | [src/components](src/components) | Visionneuse, fiches, comparateur, jeux et garage |
 | [public/previews](public/previews) | Aperçus WebP et index des métadonnées |
+| [public/previews/validated](public/previews/validated) | Copies WebP des photographies validées en attente de transfert sur OVHcloud |
 
 Conservez les identifiants des véhicules lors des mises à jour. Les liens partagés, les favoris et le carnet les utilisent pour retrouver les fiches.
 
 Pour accéder au stockage avec les scripts S3, copiez [.env.example](.env.example) dans `.env` et suivez le [guide OVHcloud](docs/ovh-s3.md). Gardez les clés privées hors du dépôt.
+
+La galerie charge les nouvelles photos depuis les WebP inclus dans le dépôt. Sur la machine qui conserve les originaux et leurs empreintes dans `photo-staging/`, la commande `node scripts/import-photos.mjs` régénère les copies manquantes et le catalogue validé. L’option `--upload` transfère les images vers OVHcloud et vérifie leur lecture publique avant de remplacer les chemins locaux par les URL distantes.
 
 ## Déploiement et données personnelles
 

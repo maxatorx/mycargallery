@@ -1,7 +1,8 @@
+import { tr } from "./language.js";
 const SITE_ORIGIN = "https://maxime-delmas.fr";
 const BASE_PATH = import.meta.env.BASE_URL || "/";
-const DEFAULT_TITLE = "MyCarGallery — Collection de voitures et motos de prestige";
-const DEFAULT_DESCRIPTION = "MyCarGallery présente une collection de voitures et motos de prestige avec fiches détaillées, comparateur et favoris.";
+const DEFAULT_TITLE = tr("MyCarGallery — Collection de voitures et motos de prestige");
+const DEFAULT_DESCRIPTION = tr("MyCarGallery présente une collection de voitures et motos de prestige avec fiches détaillées, comparateur et favoris.");
 const DEFAULT_IMAGE = `${SITE_ORIGIN}${BASE_PATH}assets/favicon.jpeg`;
 
 function ensureMeta(selector, attributes) {

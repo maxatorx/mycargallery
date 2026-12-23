@@ -1,3 +1,4 @@
+import { tr } from "../utils/language.js";
 import { FaSun, FaMoon } from "react-icons/fa";
 import { useTheme } from "../context/ThemeContext";
 
@@ -34,7 +35,7 @@ export default function ThemeToggle() {
         e.currentTarget.style.transform = "scale(1)";
         e.currentTarget.style.boxShadow = "0 4px 15px rgba(0,0,0,0.3)";
       }}
-      title={theme === 'light' ? 'Passer en mode sombre' : 'Passer en mode clair'}
+      title={theme === 'light' ? tr("Passer en mode sombre") : tr("Passer en mode clair")}
     >
       {theme === 'light' ? <FaMoon /> : <FaSun />}
     </button>

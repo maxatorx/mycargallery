@@ -721,3 +721,48 @@ main.home-container {
     font-size: 1rem;
   }
 }
+
+button.languageSwitch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 6px;
+  min-width: 40px;
+  min-height: 40px;
+  cursor: pointer;
+}
+button.languageSwitch svg {
+  width: 25px;
+  height: 15px;
+  display: block;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #ffffff38;
+}
+.languageSwitch:focus-visible { outline: 2px solid #e7b17e; outline-offset: 2px; }
+.languageSwitch:hover svg { box-shadow: 0 0 0 2px #e7b17e; }
+.displayPreferences {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 5px;
+}
+.displayPreferences button.unitSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 5px;
+  color: #e7b17e;
+  background: transparent;
+  border: 0;
+  font: 700 12px "Manrope Variable", sans-serif;
+  cursor: pointer;
+}
+.displayPreferences .unitSwitch:hover { color: white; }
+.displayPreferences .unitSwitch:focus-visible { outline: 2px solid #e7b17e; }
+@media (max-width: 420px) {
+  .displayPreferences { gap: 0; }
+  .editorial header .displayPreferences button.languageSwitch { padding: 0 5px; }
+}

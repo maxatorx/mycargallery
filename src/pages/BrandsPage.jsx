@@ -1,3 +1,7 @@
+import { speedUnit } from "../utils/speed.js";
+import { localCars } from "../utils/catalogueLanguage.js";
+import LanguageSwitch from "../components/LanguageSwitch";
+import { english, tr } from "../utils/language.js";
 import BrandBadge from "../components/BrandBadge";
 import { Link } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
@@ -14,7 +18,7 @@ export default function BrandsPage() {
   const [brandSearch, setBrandSearch] = useState("");
 
   const brands = useMemo(
-    () => getBrandsFromCars([...cars, ...(user?.cars || [])]),
+    () => getBrandsFromCars([...cars, ...localCars(user?.cars || [])]),
     [user?.cars]
   );
 
@@ -54,8 +58,8 @@ export default function BrandsPage() {
 
   useEffect(() => {
     setPageSeo({
-      title: "Explorer les marques | MyCarGallery",
-      description: "Explore les marques du catalogue MyCarGallery avec leurs modeles, periodes couvertes et performances marquantes.",
+      title: tr("Explorer les marques | MyCarGallery"),
+      description: tr("Explore les marques du catalogue MyCarGallery avec leurs modeles, periodes couvertes et performances marquantes."),
       pathname: "/brands",
     });
 
@@ -76,10 +80,10 @@ export default function BrandsPage() {
         <div style={{ display: "flex", justifyContent: "space-between", gap: "16px", alignItems: "center", flexWrap: "wrap", marginBottom: "28px" }}>
           <div>
             <p style={{ margin: "0 0 8px", color: "var(--text-secondary)", letterSpacing: "0.12em", textTransform: "uppercase", fontSize: "0.85rem" }}>
-              Catalogue des marques
+              {tr("Catalogue des marques")}
             </p>
             <h1 style={{ margin: 0, fontSize: "clamp(2.1rem, 4vw, 3.5rem)", fontFamily: "inherit" }}>
-              Explorer par marque
+              {tr("Explorer par marque")}
             </h1>
           </div>
           <div style={{ display: "flex", gap: "12px", alignItems: "center", flexWrap: "wrap" }}>
@@ -90,8 +94,8 @@ export default function BrandsPage() {
                   current === "asc" ? "desc" : "asc"
                 )
               }
-              title={sortDirection === "asc" ? "Trier de A à Z" : "Trier de Z à A"}
-              aria-label={sortDirection === "asc" ? "Trier de A à Z" : "Trier de Z à A"}
+              title={sortDirection === "asc" ? tr("Trier de A à Z") : tr("Trier de Z à A")}
+              aria-label={sortDirection === "asc" ? tr("Trier de A à Z") : tr("Trier de Z à A")}
               style={{
                 padding: "0.9rem 1.2rem",
                 borderRadius: "999px",
@@ -122,13 +126,14 @@ export default function BrandsPage() {
                 boxShadow: "0 8px 18px rgba(0,0,0,0.18)",
               }}
             >
-              Retour a l'accueil
+              {tr("Retour a l'accueil")}
             </Link>
+              <LanguageSwitch />
           </div>
         </div>
 
         <p style={{ margin: "0 0 20px", maxWidth: "720px", color: "var(--text-secondary)", fontSize: "1.05rem", lineHeight: 1.6 }}>
-          Parcours le catalogue par constructeur, avec un acces rapide aux modeles, aux periodes couvertes et aux performances les plus marquantes.
+          {tr("Parcours le catalogue par constructeur, avec un acces rapide aux modeles, aux periodes couvertes et aux performances les plus marquantes.")}
         </p>
 
         <div
@@ -145,8 +150,8 @@ export default function BrandsPage() {
             type="text"
             value={brandSearch}
             onChange={(event) => setBrandSearch(event.target.value)}
-            placeholder="Rechercher une marque, un pays, une categorie..."
-            aria-label="Rechercher une marque"
+            placeholder={tr("Rechercher une marque, un pays, une categorie...")}
+            aria-label={tr("Rechercher une marque")}
             style={{
               flex: "1 1 360px",
               minWidth: "260px",
@@ -162,7 +167,7 @@ export default function BrandsPage() {
             }}
           />
           <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "0.95rem", whiteSpace: "nowrap" }}>
-            {sortedBrands.length} marque{sortedBrands.length > 1 ? "s" : ""} affichee{sortedBrands.length > 1 ? "s" : ""}
+            {sortedBrands.length} {tr("marque")}{sortedBrands.length > 1 ? "s" : ""} {tr("affichee")}{!english && sortedBrands.length > 1 ? "s" : ""}
           </p>
         </div>
 
@@ -185,7 +190,7 @@ export default function BrandsPage() {
                 boxShadow: "0 16px 40px rgba(0,0,0,0.18)",
               }}
             >
-              Aucune marque ne correspond a cette recherche.
+              {tr("Aucune marque ne correspond a cette recherche.")}
             </div>
           )}
           {sortedBrands.map((brand) => (
@@ -223,17 +228,17 @@ export default function BrandsPage() {
                     {brand.name}
                   </h2>
                   <p style={{ margin: 0, color: "rgba(255,255,255,0.8)" }}>
-                    {brand.modelCount} véhicule{brand.modelCount > 1 ? "s" : ""}
+                    {brand.modelCount} {tr("véhicule")}{brand.modelCount > 1 ? "s" : ""}
                   </p>
                 </div>
               </div>
 
               <div style={{ padding: "18px 20px 22px" }}>
                 <p style={{ margin: "0 0 10px", color: "var(--text-secondary)", lineHeight: 1.5 }}>
-                  {brand.country ? `${brand.country} • ` : ""}{brand.yearMin && brand.yearMax ? `${brand.yearMin} - ${brand.yearMax}` : "Période inconnue"}
+                  {brand.country ? `${brand.country} • ` : ""}{brand.yearMin && brand.yearMax ? `${brand.yearMin} - ${brand.yearMax}` : tr("Période inconnue")}
                 </p>
                 <p style={{ margin: "0 0 12px", fontWeight: "600" }}>
-                  {brand.maxTopSpeed ? `${brand.maxTopSpeed} km/h max` : "Vitesse max indisponible"}
+                  {brand.maxTopSpeed ? `${brand.maxTopSpeed} ${speedUnit} max` : tr("Vitesse max indisponible")}
                 </p>
                 <p style={{ margin: 0, color: "var(--text-secondary)", lineHeight: 1.5 }}>
                   {brand.description}
@@ -242,7 +247,7 @@ export default function BrandsPage() {
             </Link>
           ))}
         </section>
-        <a style={{color:"var(--bronze-light)"}} href={import.meta.env.BASE_URL+"assets/favicons/credits.txt"}>Crédits des logos</a>
+        <a style={{color:"var(--bronze-light)"}} href={import.meta.env.BASE_URL+"assets/favicons/credits.txt"}>{tr("Crédits des logos")}</a>
       </div>
     </main>
   );

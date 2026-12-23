@@ -1,4 +1,7 @@
-﻿function shuffled(items, random) {
+import { displayWeight, formatWeight, weightPerPower } from "./weight.js";
+import { speedUnit, displaySpeed, distanceUnit } from "./speed.js";
+import { american, english, numberLocale, tr } from "./language.js";
+function shuffled(items, random) {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
@@ -7,11 +10,11 @@
   return copy;
 }
 const name = (c) => c.brand + " " + c.model;
-const fmt = (n) => n.toLocaleString("fr-FR");
+const fmt = (n) => n.toLocaleString(numberLocale);
 const unique = (items, key) => [
   ...new Map(items.map((item) => [key(item), item])).values(),
 ];
-const power = (c) => parseInt(c.power, 10);
+const power = (c) => parseFloat(String(c.power).replace(",", "."));
 const ratio = (c) => Math.round((power(c) * 1000) / c.weight);
 const decade = (c) => Math.floor(c.year / 10) * 10;
 
@@ -61,13 +64,13 @@ export function makeQuiz(cars, day) {
     (c) => c.brand === photo.brand && c.model !== photo.model,
   ).slice(0, 3);
   add(
-    "Coup d’œil",
-    "Quel modèle se cache sur cette photo ?",
+    tr("Coup d’œil"),
+    tr("Quel modèle se cache sur cette photo ?"),
     [photo, ...siblings].map(name),
     name(photo),
     name(photo) + " · " + photo.year + " · " + photo.engine,
     photo,
-    { photo: true, hint: "Année " + photo.year + " · " + photo.power },
+    { photo: true, hint: tr("Année ") + photo.year + " · " + photo.power },
   );
   const brands = unique(
     draw((c) => c.country && c.founded > 1800),
@@ -76,14 +79,14 @@ export function makeQuiz(cars, day) {
   const origins = unique(brands, (c) => c.country).slice(0, 4);
   const first = origins[0];
   add(
-    "Passeport",
-    "Quel est le pays d’origine de la marque " + first.brand + " ?",
+    tr("Passeport"),
+    tr("Quel est le pays d’origine de la marque ") + first.brand + (english ? "?" : " ?"),
     origins.map((c) => c.country),
     first.country,
     first.brand +
       " · " +
       first.country +
-      " · Fondation en " +
+      tr(" · Fondation en ") +
       first.founded +
       ".",
     first,
@@ -95,8 +98,8 @@ export function makeQuiz(cars, day) {
     .slice(0, 4)
     .sort((a, b) => a.founded - b.founded);
   add(
-    "Histoire",
-    "Laquelle de ces marques a été fondée en premier ?",
+    tr("Histoire"),
+    tr("Laquelle de ces marques a été fondée en premier ?"),
     founders.map((c) => c.brand),
     founders[0].brand,
     founders.map((c) => c.brand + " (" + c.founded + ")").join(" → "),
@@ -113,14 +116,14 @@ export function makeQuiz(cars, day) {
   )[0].slice(0, 3);
   const intruder = draw((c) => c.country && c.country !== home[0].country)[0];
   add(
-    "L’intrus",
-    "Trois marques partagent le même pays d’origine. Quelle est l’intruse ?",
+    tr("L’intrus"),
+    tr("Trois marques partagent le même pays d’origine. Quelle est l’intruse ?"),
     [...home, intruder].map((c) => c.brand),
     intruder.brand,
     intruder.brand +
       " · " +
       intruder.country +
-      ". Les trois autres marques ont la même origine (" +
+      tr(". Les trois autres marques ont la même origine (") +
       home[0].country +
       ").",
     intruder,
@@ -134,8 +137,8 @@ export function makeQuiz(cars, day) {
   );
   const motor = engines[0];
   add(
-    "Sous le capot",
-    "Quelle architecture moteur équipe ce modèle de " + motor.year + " ?",
+    tr("Sous le capot"),
+    tr("Quelle architecture moteur équipe ce modèle de ") + motor.year + (english ? "?" : " ?"),
     ["V6", "V8", "V10", "V12"],
     motor.engine.match(/\bV(6|8|10|12)\b/i)[0].toUpperCase(),
     name(motor) + " · " + motor.engine + " · " + motor.power,
@@ -148,11 +151,11 @@ export function makeQuiz(cars, day) {
   ).slice(0, 4);
   const secret = mystery[0];
   add(
-    "Portrait-robot",
-    "Quel modèle correspond aux trois indices ?",
+    tr("Portrait-robot"),
+    tr("Quel modèle correspond aux trois indices ?"),
     mystery.map(name),
     name(secret),
-    name(secret) + " · " + secret.engine + " · " + secret.topSpeed + " km/h",
+    name(secret) + " · " + secret.engine + " · " + secret.topSpeed + " " + speedUnit,
     secret,
     { clue: [secret.country, secret.year, secret.power].join("   ·   ") },
   );
@@ -160,8 +163,8 @@ export function makeQuiz(cars, day) {
     .slice(0, 4)
     .sort((a, b) => a.year - b.year);
   add(
-    "Chronologie",
-    "Lequel de ces modèles est le plus ancien dans la galerie ?",
+    tr("Chronologie"),
+    tr("Lequel de ces modèles est le plus ancien dans la galerie ?"),
     vintage.map(name),
     name(vintage[0]),
     vintage.map((c) => name(c) + " (" + c.year + ")").join(" → "),
@@ -170,24 +173,24 @@ export function makeQuiz(cars, day) {
   const sprint = random() < 0.5;
   const metric = (c) => (sprint ? c.acceleration : c.topSpeed);
   const racers = unique(
-    draw((c) => c.acceleration < 5 && c.topSpeed >= 250),
+    draw((c) => c.acceleration < 5 && c.topSpeed >= displaySpeed(250)),
     metric,
   )
     .slice(0, 4)
     .sort((a, b) => (sprint ? 1 : -1) * (metric(a) - metric(b)));
   add(
-    "Sur la piste",
+    tr("Sur la piste"),
     sprint
-      ? "Qui atteint 100 km/h en premier, départ arrêté ?"
-      : "Qui atteint la plus grande vitesse de pointe ?",
+      ? tr("Qui atteint 100 km/h en premier, départ arrêté ?")
+      : tr("Qui atteint la plus grande vitesse de pointe ?"),
     racers.map(name),
     name(racers[0]),
     racers
-      .map((c) => name(c) + " · " + fmt(metric(c)) + (sprint ? " s" : " km/h"))
+      .map((c) => name(c) + " · " + fmt(metric(c)) + (sprint ? " s" : " " + speedUnit))
       .join(" / "),
     racers[0],
   );
-  const duel = draw((c) => c.weight > 700 && power(c) > 200);
+  const duel = draw((c) => c.weight > displayWeight(700) && power(c) > 200);
   const heavy = duel.find((c) =>
     duel.some(
       (x) =>
@@ -200,10 +203,10 @@ export function makeQuiz(cars, day) {
   const pair = shuffle([light, heavy]);
   const perTon = random() < 0.5;
   add(
-    "Le piège du poids",
+    tr("Le piège du poids"),
     perTon
-      ? "Qui développe le plus de chevaux par tonne ?"
-      : "Qui doit déplacer le plus de kilos par cheval ?",
+      ? tr("Qui développe le plus de chevaux par tonne ?")
+      : tr("Qui doit déplacer le plus de kilos par cheval ?"),
     pair.map(name),
     name(perTon ? light : heavy),
     pair
@@ -211,45 +214,45 @@ export function makeQuiz(cars, day) {
         (c) =>
           name(c) +
           " · " +
-          (perTon
-            ? fmt(ratio(c)) + " ch/t"
-            : fmt(c.weight / power(c)) + " kg/ch"),
+          (perTon && !american
+            ? fmt(ratio(c)) + tr(" ch/t")
+            : weightPerPower(c.weight, power(c)) + tr(" kg/ch")),
       )
       .join(" / ") +
       (perTon
-        ? ". Divise la puissance par la masse en tonnes."
-        : ". Divise le poids en kilos par la puissance."),
+        ? tr(". Divise la puissance par la masse en tonnes.")
+        : tr(". Divise le poids en kilos par la puissance.")),
     perTon ? light : heavy,
     {
       clue: pair
         .map(
-          (c) => name(c) + " · " + c.power + " pour " + fmt(c.weight) + " kg",
+          (c) => name(c) + " · " + c.power + tr(" pour ") + formatWeight(c.weight),
         )
         .join("\n"),
     },
   );
   const minutes = shuffle([15, 20, 30, 45])[0];
   const speed = draw(
-    (c) => c.topSpeed >= 180 && (c.topSpeed * minutes) % 60 === 0,
+    (c) => c.topSpeed >= displaySpeed(180) && (c.topSpeed * minutes) % 60 === 0,
   )[0];
   const distance = (speed.topSpeed * minutes) / 60;
-  const km = (n) => fmt(n) + " km";
+  const formatDistance = (n) => fmt(n) + " " + distanceUnit;
   add(
-    "Calcul express",
-    "À vitesse maximale constante, quelle distance parcourrait ce modèle en " +
+    tr("Calcul express"),
+    tr("À vitesse maximale constante, quelle distance parcourrait ce modèle en ") +
       minutes +
-      " minutes ?",
-    [distance - 20, distance, distance + 15, distance + 30].map(km),
-    km(distance),
-    "Multiplie la vitesse par la durée en heures. " +
+      tr(" minutes ?"),
+    [distance - 20, distance, distance + 15, distance + 30].map(formatDistance),
+    formatDistance(distance),
+    tr("Multiplie la vitesse par la durée en heures. ") +
       speed.topSpeed +
       " × " +
       minutes +
       " ÷ 60 = " +
-      km(distance) +
+      formatDistance(distance) +
       ".",
     speed,
-    { clue: name(speed) + " · " + speed.topSpeed + " km/h" },
+    { clue: name(speed) + " · " + speed.topSpeed + " " + speedUnit },
   );
   return [rounds[0], ...shuffle(rounds.slice(1))];
 }

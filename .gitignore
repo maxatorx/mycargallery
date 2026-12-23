@@ -11,3 +11,6 @@ coverage/
 *.key
 .DS_Store
 Thumbs.db
+
+/public/assets/Nouveau dossier/
+/photo-staging/

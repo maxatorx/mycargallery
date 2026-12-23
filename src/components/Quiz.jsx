@@ -1,4 +1,5 @@
-﻿import { useState, useRef, useEffect } from "react";
+import { english, tr } from "../utils/language.js";
+import { useState, useRef, useEffect } from "react";
 import { makeQuiz } from "../utils/quiz";
 import "./quiz.css";
 
@@ -33,9 +34,9 @@ export default function Quiz({ cars, open, day, record }) {
   return (
     <div className="quiz">
       <div className="row">
-        <b>{q ? index + 1 + " / " + rounds.length : "Résultats"}</b>
+        <b>{q ? index + 1 + " / " + rounds.length : tr("Résultats")}</b>
         <span>
-          {score} bonne{score <= 1 ? "" : "s"} réponse{score <= 1 ? "" : "s"}
+          {score} {tr("bonne")}{!english && score > 1 ? "s" : ""} {tr("réponse")}{(english ? score !== 1 : score > 1) ? "s" : ""}
         </span>
       </div>
       <div className="laps">
@@ -62,19 +63,19 @@ export default function Quiz({ cars, open, day, record }) {
           </h3>
           {q.photo && !broken && (
             <img
-              alt="Modèle à identifier"
+              alt={tr("Modèle à identifier")}
               src={q.car.images[0]}
               onError={() => fail(true)}
             />
           )}
           {q.photo && !answer && !hint && !broken && (
             <button className="hint" onClick={() => reveal(true)}>
-              Afficher un indice
+              {tr("Afficher un indice")}
             </button>
           )}
           {(q.clue || hint || broken) && (
             <p className="clue">
-              {broken ? "Photo indisponible · " + q.car.engine + " · " : ""}
+              {broken ? tr("Photo indisponible · ") + q.car.engine + " · " : ""}
               {q.clue || q.hint}
             </p>
           )}
@@ -110,12 +111,12 @@ export default function Quiz({ cars, open, day, record }) {
               <>
                 <strong>
                   {answer === q.correct
-                    ? "Bien joué !"
-                    : "La bonne réponse était " + q.correct + "."}
+                    ? tr("Bien joué !")
+                    : tr("La bonne réponse était ") + q.correct + "."}
                 </strong>
                 <p>{q.why}</p>
                 <button className="gold" onClick={() => next(index + 1)}>
-                  {last ? "Voir mon bilan" : "Question suivante"} →
+                  {last ? tr("Voir mon bilan") : tr("Question suivante")} →
                 </button>
               </>
             )}
@@ -126,23 +127,23 @@ export default function Quiz({ cars, open, day, record }) {
           <h3 ref={heading} tabIndex={-1}>
             {score} / {rounds.length} ·{" "}
             {!missed.length
-              ? "Sans faute !"
+              ? tr("Sans faute !")
               : score >= rounds.length * 0.7
-                ? "Belle performance !"
-                : "Encore un tour ?"}
+                ? tr("Belle performance !")
+                : tr("Encore un tour ?")}
           </h3>
           <div className="row">
             {missed.length > 0 && (
-              <button onClick={() => replay(missed)}>Revoir mes erreurs</button>
+              <button onClick={() => replay(missed)}>{tr("Revoir mes erreurs")}</button>
             )}
             <button
               className="gold"
               onClick={() => replay(makeQuiz(cars, day))}
             >
-              {day ? "Rejouer" : "Nouvelle partie"}
+              {day ? tr("Rejouer") : tr("Nouvelle partie")}
             </button>
           </div>
-          <p>Retrouve les modèles de cette partie dans la galerie.</p>
+          <p>{tr("Retrouve les modèles de cette partie dans la galerie.")}</p>
           {rounds.map((r, i) => (
             <button
               className="review"
@@ -157,7 +158,7 @@ export default function Quiz({ cars, open, day, record }) {
           ))}
         </>
       )}
-      <small>Réponses basées sur les fiches de MyCarGallery.</small>
+      <small>{tr("Réponses basées sur les fiches de MyCarGallery.")}</small>
     </div>
   );
 }

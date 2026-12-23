@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import viteCompression from 'vite-plugin-compression';
@@ -10,7 +10,27 @@ const __dirname = dirname(__filename);
 
 export default defineConfig({
   base: '/mycargallery/',  // ← Avec 'l' ou '/mycargalery/' sans 'l'
+  define: {
+    "import.meta.env.LOCAL_PHOTOS": JSON.stringify(existsSync(resolve(__dirname, "photo-staging/selection.json")))
+  },
   plugins: [
+    {
+      name: "private-photo-inbox",
+      configureServer(server) {
+        server.middlewares.use((req,res,next)=>{
+          let path
+          try {path=decodeURIComponent(req.url.split("?")[0])} catch {return next()}
+          if (/\/(nouveau dossier\/|photo-staging\/(originaux\/|selection\.json|tri\.md))/i.test(path)){
+            res.statusCode=404
+            res.end()
+          } else next()
+        })
+      },
+      writeBundle({dir}){
+        const privateFolder=resolve(__dirname, "public/assets/Nouveau dossier")
+        cpSync(resolve(__dirname,"public"),dir,{recursive:true,filter:path=>path!==privateFolder})
+      }
+    },
     react(),
     {
       name: 'precache-gallery',
@@ -35,6 +55,7 @@ export default defineConfig({
     },
   },
   build: {
+    copyPublicDir: false,
     outDir: 'dist',
     assetsDir: 'assets',
     chunkSizeWarningLimit: 1000,

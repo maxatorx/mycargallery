@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+import { tr } from "../utils/language.js";
+import { useState } from "react";
 import { feature } from "topojson-client";
 import atlas from "world-atlas/countries-110m.json";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
@@ -8,19 +9,19 @@ const projection = geoNaturalEarth1().fitSize([700, 350], world);
 const path = geoPath(projection);
 const ids = {
   250: "France",
-  276: "Allemagne",
-  380: "Italie",
-  392: "Japon",
-  840: "États-Unis",
-  826: "Royaume-Uni",
-  724: "Espagne",
-  752: "Suède",
-  156: "Chine",
-  410: "Corée du Sud",
-  203: "Tchéquie",
-  191: "Croatie",
-  616: "Pologne",
-  643: "Russie",
+  276: tr("Allemagne"),
+  380: tr("Italie"),
+  392: tr("Japon"),
+  840: tr("États-Unis"),
+  826: tr("Royaume-Uni"),
+  724: tr("Espagne"),
+  752: tr("Suède"),
+  156: tr("Chine"),
+  410: tr("Corée du Sud"),
+  203: tr("Tchéquie"),
+  191: tr("Croatie"),
+  616: tr("Pologne"),
+  643: tr("Russie"),
 };
 const outlines = world.features.map((f) => ({
   name: ids[Number(f.id)],
@@ -33,7 +34,7 @@ function MapView({ choose, points = [], open, selection }) {
       viewBox="0 0 700 350"
       className="atlas"
       role="img"
-      aria-label="Carte du monde"
+      aria-label={tr("Carte du monde")}
     >
       {outlines.map(({ name, d }, i) => (
         <path
@@ -74,16 +75,16 @@ function Frame({ car, open, index = 0 }) {
   );
 }
 const themes = {
-  "Cinéma et séries": (c) => /DMC-12|Eleanor|Bullitt|Generalee/i.test(c.model),
+  [tr("Cinéma et séries")]: (c) => /DMC-12|Eleanor|Bullitt|Generalee/i.test(c.model),
   Hypercars: (c) => /hypercar/i.test(c.category),
-  "100 exemplaires ou moins": (c) => {
+  [tr("100 exemplaires ou moins")]: (c) => {
     const n = Number(String(c.unitsProduced).replace(/\s/g, ""));
     return n > 0 && n <= 100;
   },
-  Électriques: (c) =>
+  [tr("Électriques")]: (c) =>
     /electric|électri/i.test(c.engine) && !/hybrid/i.test(c.engine),
   V12: (c) => /V12/i.test(c.engine),
-  "Signatures Porsche 911": (c) =>
+  [tr("Signatures Porsche 911")]: (c) =>
     c.brand === "Porsche" && c.model.includes("911"),
 };
 export default function Explore({ cars, open, notes, initial }) {
@@ -116,13 +117,13 @@ export default function Explore({ cars, open, notes, initial }) {
     ...new Set(journal.map((c) => notes[c.id].event).filter(Boolean)),
   ];
   const visible =
-    tab === "Pays"
+    tab === tr("Pays")
       ? countries[selection] || []
-      : tab === "Décennies"
+      : tab === tr("Décennies")
         ? decades[selection] || []
-        : tab === "Thèmes"
+        : tab === tr("Thèmes")
           ? cars.filter(themes[selection] || (() => false))
-          : tab === "Carnet"
+          : tab === tr("Carnet")
             ? journal.filter(
                 (c) =>
                   !selection ||
@@ -138,7 +139,7 @@ export default function Explore({ cars, open, notes, initial }) {
   return (
     <div className="explore">
       <div className="chips">
-        {["Pays", "Décennies", "Thèmes", "Carnet", "Défilement"].map((t) => (
+        {[tr("Pays"), tr("Décennies"), tr("Thèmes"), tr("Carnet"), tr("Défilement")].map((t) => (
           <button
             key={t}
             aria-pressed={t === tab}
@@ -151,40 +152,38 @@ export default function Explore({ cars, open, notes, initial }) {
           </button>
         ))}
       </div>
-      {tab === "Pays" && (
+      {tab === tr("Pays") && (
         <>
-          <p>Choisis le pays d’origine des marques.</p>
+          <p>{tr("Choisis le pays d’origine des marques.")}</p>
           <MapView choose={change} selection={selection} />
         </>
       )}
-      {tab === "Carnet" && (
+      {tab === tr("Carnet") && (
         <>
           <p>
-            {journal.length} fiches annotées · {events.length} événements ·{" "}
-            {points.length} lieux géolocalisés ·{" "}
-            {journal.filter((c) => notes[c.id].star).length} coups de cœur
+            {journal.length} {tr("fiches annotées ·")} {events.length} {tr("événements ·")}{" "}
+            {points.length} {tr("lieux géolocalisés ·")}{" "}
+            {journal.filter((c) => notes[c.id].star).length} {tr("coups de cœur")}
           </p>
           <MapView points={points} open={open} />
           <p>
-            Ajoute une date, un lieu et ses coordonnées dans le carnet d’une
-            fiche pour le retrouver ici.
+            {tr("Ajoute une date, un lieu et ses coordonnées dans le carnet d’une fiche pour le retrouver ici.")}
           </p>
         </>
       )}
-      {tab === "Thèmes" && (
+      {tab === tr("Thèmes") && (
         <p>
-          La sélection cinéma rassemble des modèles associés à l’écran et des
-          répliques.
+          {tr("La sélection cinéma rassemble des modèles associés à l’écran et des répliques.")}
         </p>
       )}
-      <div className={tab === "Décennies" ? "chips timeline" : "chips"}>
-        {(tab === "Pays"
+      <div className={tab === tr("Décennies") ? "chips timeline" : "chips"}>
+        {(tab === tr("Pays")
           ? Object.keys(countries).sort()
-          : tab === "Décennies"
+          : tab === tr("Décennies")
             ? Object.keys(decades)
-            : tab === "Thèmes"
+            : tab === tr("Thèmes")
               ? Object.keys(themes)
-              : tab === "Carnet"
+              : tab === tr("Carnet")
                 ? ["★", ...events]
                 : []
         ).map((s) => (
@@ -193,20 +192,20 @@ export default function Explore({ cars, open, notes, initial }) {
             onClick={() => change(s === selection ? "" : s)}
             aria-pressed={s === selection}
           >
-            {s === "★" ? "★ Coups de cœur" : s}
-            {tab === "Décennies"
+            {s === "★" ? tr("★ Coups de cœur") : s}
+            {tab === tr("Décennies")
               ? "–" + (+s + 9) + " (" + decades[s].length + ")"
               : ""}
           </button>
         ))}
       </div>
       {visible.length > 0 && (
-        <p>{visible.length} modèles · Ouvrir une photo pour voir la fiche</p>
+        <p>{visible.length} {tr("modèles · Ouvrir une photo pour voir la fiche")}</p>
       )}
-      <div className={tab === "Défilement" ? "stream" : "gameGrid"}>
+      <div className={tab === tr("Défilement") ? "stream" : "gameGrid"}>
         {[...visible]
           .sort((a, b) =>
-            ["Décennies", "Thèmes"].includes(tab) ? a.year - b.year : 0,
+            [tr("Décennies"), tr("Thèmes")].includes(tab) ? a.year - b.year : 0,
           )
           .slice(0, limit)
           .map((car) => (
@@ -214,9 +213,9 @@ export default function Explore({ cars, open, notes, initial }) {
               <Frame
                 car={car}
                 open={open}
-                index={tab === "Carnet" ? Number(notes[car.id].photo || 0) : 0}
+                index={tab === tr("Carnet") ? Number(notes[car.id].photo || 0) : 0}
               />
-              {tab === "Carnet" && (
+              {tab === tr("Carnet") && (
                 <p>
                   {[
                     notes[car.id].date,
@@ -230,7 +229,7 @@ export default function Explore({ cars, open, notes, initial }) {
             </div>
           ))}
         {limit < visible.length && (
-          <button onClick={() => more(limit + 12)}>Voir la suite</button>
+          <button onClick={() => more(limit + 12)}>{tr("Voir la suite")}</button>
         )}
       </div>
     </div>

@@ -1,4 +1,5 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { tr } from "../utils/language.js";
+import { useEffect, useRef, useState } from "react";
 import {
   FiX,
   FiArrowLeft,
@@ -48,7 +49,7 @@ export default function PhotoViewer({ car, index, show, close, details }) {
     <dialog
       className="viewer"
       ref={ref}
-      aria-label={"Photographies · " + title}
+      aria-label={tr("Photographies · ") + title}
       onCancel={close}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -61,11 +62,11 @@ export default function PhotoViewer({ car, index, show, close, details }) {
         <div className="viewerBar">
           <h2>{title}</h2>
           <button className="specsLink" onClick={details}>
-            Fiche technique
+            {tr("Fiche technique")}
           </button>
           {document.fullscreenEnabled && (
             <button
-              aria-label={full ? "Quitter le plein écran" : "Plein écran"}
+              aria-label={full ? tr("Quitter le plein écran") : tr("Plein écran")}
               onClick={() =>
                 full
                   ? document.exitFullscreen()
@@ -75,7 +76,7 @@ export default function PhotoViewer({ car, index, show, close, details }) {
               {full ? <FiMinimize /> : <FiMaximize />}
             </button>
           )}
-          <button aria-label="Fermer" onClick={close}>
+          <button aria-label={tr("Fermer")} onClick={close}>
             <FiX />
           </button>
         </div>
@@ -87,14 +88,14 @@ export default function PhotoViewer({ car, index, show, close, details }) {
           onTouchEnd={swipe}
         >
           {failed === src ? (
-            <p>Photo indisponible</p>
+            <p>{tr("Photo indisponible")}</p>
           ) : (
             <img
               key={src}
               src={src}
               fetchPriority="high"
               onError={() => setFailed(src)}
-              alt={title + " · Vue " + (index + 1)}
+              alt={title + tr(" · Vue ") + (index + 1)}
             />
           )}
         </div>
@@ -102,7 +103,7 @@ export default function PhotoViewer({ car, index, show, close, details }) {
           <button
             disabled={total < 2}
             onClick={() => step(-1)}
-            aria-label="Précédente"
+            aria-label={tr("Précédente")}
           >
             <FiArrowLeft />
           </button>
@@ -112,7 +113,7 @@ export default function PhotoViewer({ car, index, show, close, details }) {
           <button
             disabled={total < 2}
             onClick={() => step(1)}
-            aria-label="Suivante"
+            aria-label={tr("Suivante")}
           >
             <FiArrowRight />
           </button>

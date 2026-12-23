@@ -1,3 +1,4 @@
+import { tr } from "../utils/language.js";
 import { usePreview } from "../utils/previews";
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
@@ -23,12 +24,12 @@ export function Share({ query }) {
       set(true);
       setTimeout(() => set(false), 2200);
     } catch {
-      window.prompt("Copier le lien", url.href);
+      window.prompt(tr("Copier le lien"), url.href);
     }
   }
   return (
     <button className="shareLink" onClick={copy}>
-      <FiLink /> {done ? "Lien copié" : "Copier le lien"}
+      <FiLink /> {done ? tr("Lien copié") : tr("Copier le lien")}
     </button>
   );
 }
@@ -58,10 +59,10 @@ export function Tile({
         <button
           className="photo"
           onClick={open}
-          aria-label={"Découvrir " + name}
+          aria-label={tr("Découvrir ") + name}
         >
           {failed ? (
-            "Photo indisponible"
+            tr("Photo indisponible")
           ) : (
             <img
               loading="lazy"
@@ -79,7 +80,7 @@ export function Tile({
         {rank && <strong>#{rank}</strong>}
         <button
           className="heart"
-          aria-label={"Favori " + name}
+          aria-label={tr("Favori ") + name}
           aria-pressed={fav}
           onClick={heart}
         >
@@ -89,14 +90,14 @@ export function Tile({
           <>
             <button
               className="left"
-              aria-label="Photo précédente"
+              aria-label={tr("Photo précédente")}
               onClick={() => step(-1)}
             >
               <FiChevronLeft />
             </button>
             <button
               className="right"
-              aria-label="Photo suivante"
+              aria-label={tr("Photo suivante")}
               onClick={() => step(1)}
             >
               <FiChevronRight />
@@ -106,7 +107,7 @@ export function Tile({
         <button
           className="photoCount"
           onClick={() => photos(car, i)}
-          aria-label={"Photos de " + name}
+          aria-label={tr("Photos de ") + name}
         >
           <FiCamera /> {i + 1} / {car.images.length}
         </button>
@@ -124,13 +125,13 @@ export function Tile({
           </span>
         </div>
         <button
-          title={full && !selected ? "Trois véhicules maximum" : "Comparer"}
+          title={full && !selected ? tr("Trois véhicules maximum") : tr("Comparer")}
           disabled={full && !selected}
-          aria-label={"Comparer " + name}
+          aria-label={tr("Comparer ") + name}
           aria-pressed={selected}
           onClick={toggle}
         >
-          {selected ? <FiCheck /> : <FiPlus />} Comparer
+          {selected ? <FiCheck /> : <FiPlus />} {tr("Comparer")}
         </button>
       </div>
     </article>
@@ -156,7 +157,7 @@ export function Panel({ title, close, children }) {
       <section>
         <div className="row">
           <h2>{title}</h2>
-          <button aria-label="Fermer" onClick={close}>
+          <button aria-label={tr("Fermer")} onClick={close}>
             <FiX />
           </button>
         </div>

@@ -1,3 +1,4 @@
+import { tr } from "../../utils/language.js";
 import { useState } from "react";
 import { useUser } from "../../context/UserContext";
 import googleIcon from "@/assets/icons/search.png";
@@ -17,7 +18,7 @@ export default function LoginModal({ onClose, onOpenRegister }) {
       cars: []
     };
     login(dummyUser);
-    alert("Connexion réussie !");
+    alert(tr("Connexion réussie !"));
     onClose();
   }
 
@@ -31,7 +32,7 @@ export default function LoginModal({ onClose, onOpenRegister }) {
     };
 
     login(googleUser);
-    alert("Connexion Google simulée !");
+    alert(tr("Connexion Google simulée !"));
     onClose();
   }
 
@@ -121,8 +122,8 @@ export default function LoginModal({ onClose, onOpenRegister }) {
             letterSpacing: "1px",
             textShadow: "0 2px 4px rgba(0,0,0,0.1)",
           }}>
-            Connexion
-          </h2><small>Connexion de démonstration sur cet appareil. Utilise des données fictives.</small>
+            {tr("Connexion")}
+          </h2><small>{tr("Connexion de démonstration sur cet appareil. Utilise des données fictives.")}</small>
 
           <div style={{ display: "flex", flexDirection: "column" }}>
             <label style={{ 
@@ -138,7 +139,7 @@ export default function LoginModal({ onClose, onOpenRegister }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              placeholder="votre@email.com"
+              placeholder={tr("votre@email.com")}
               style={{
                 padding: "0.9rem 1.2rem",
                 borderRadius: "12px",
@@ -170,7 +171,7 @@ export default function LoginModal({ onClose, onOpenRegister }) {
               color: "#3a2a17",
               fontSize: "1rem",
             }}>
-              Mot de passe
+              {tr("Mot de passe")}
             </label>
             <input
               type="password"
@@ -229,7 +230,7 @@ export default function LoginModal({ onClose, onOpenRegister }) {
               e.currentTarget.style.boxShadow = "0 4px 15px rgba(0,0,0,0.2)";
             }}
           >
-            Se connecter
+            {tr("Se connecter")}
           </button>
 
           <button
@@ -266,7 +267,7 @@ export default function LoginModal({ onClose, onOpenRegister }) {
             }}
           >
             <img src={googleIcon} alt="Google" style={{ width: "22px", height: "22px" }} />
-            Se connecter avec Google
+            {tr("Se connecter avec Google")}
           </button>
 
           <p style={{ 
@@ -275,7 +276,7 @@ export default function LoginModal({ onClose, onOpenRegister }) {
             fontSize: "0.95rem",
             marginTop: "0.5rem",
           }}>
-            Pas de compte ?{" "}
+            {tr("Pas de compte ?")}{" "}
             <span
               onClick={() => {
                 onClose();
@@ -298,7 +299,7 @@ export default function LoginModal({ onClose, onOpenRegister }) {
                 e.currentTarget.style.borderBottomColor = "#b2793f";
               }}
             >
-              Créez-en un ici
+              {tr("Créez-en un ici")}
             </span>
           </p>
         </form>

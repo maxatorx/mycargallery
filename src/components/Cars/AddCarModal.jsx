@@ -1,3 +1,6 @@
+import { weightUnit, storedWeight } from "../../utils/weight.js";
+import { speedUnit, storedSpeed } from "../../utils/speed.js";
+import { tr } from "../../utils/language.js";
 import { useState } from "react";
 import { useUser } from "../../context/UserContext";
 import cars from "../../data/cars";
@@ -28,6 +31,8 @@ export default function AddCarModal({ onClose }) {
       id: newId,
       ...form,
       year: parseInt(form.year, 10),
+      topSpeed: storedSpeed(form.topSpeed),
+      weight: storedWeight(form.weight),
       images: imageUrls,
     };
 
@@ -36,7 +41,7 @@ export default function AddCarModal({ onClose }) {
       cars: [...(user?.cars || []), newCar],
     });
 
-    alert(`Voiture "${form.brand} ${form.model}" ajoutée !`);
+    alert(tr('Voiture "') + form.brand + " " + form.model + tr('" ajoutée !'));
     onClose();
   };
 
@@ -72,7 +77,7 @@ export default function AddCarModal({ onClose }) {
         }}
       >
         <h2 style={{ textAlign: "center", marginBottom: "1rem", color: orangeColor }}>
-          Ajouter une voiture
+          {tr("Ajouter une voiture")}
         </h2>
 
         {Object.keys(form).map((key) =>
@@ -94,7 +99,8 @@ export default function AddCarModal({ onClose }) {
           ) : (
             <input
               key={key}
-              placeholder={key.charAt(0).toUpperCase() + key.slice(1)}
+              placeholder={key === "weight" ? tr("Poids") + " (" + weightUnit + ")" :
+                key === "topSpeed" ? tr("Vitesse max") + " (" + speedUnit + ")" : key.charAt(0).toUpperCase() + key.slice(1)}
               value={form[key]}
               onChange={(e) => setForm({ ...form, [key]: e.target.value })}
               required
@@ -126,7 +132,7 @@ export default function AddCarModal({ onClose }) {
           onMouseEnter={(e) => e.currentTarget.style.transform = "scale(1.05)"}
           onMouseLeave={(e) => e.currentTarget.style.transform = "scale(1)"}
         >
-          Ajouter
+          {tr("Ajouter")}
         </button>
       </form>
     </div>

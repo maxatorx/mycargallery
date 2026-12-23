@@ -1,9 +1,11 @@
-﻿import { useEffect, useState } from "react";
+import { american, english, tr } from "../utils/language.js";
+import { dollars, formatMoney } from "../utils/currency.js";
+import { useEffect, useState } from "react";
 import Quiz from "./Quiz";
 import { usePreview } from "../utils/previews";
 const label = (c) => c.brand + " " + c.model;
 const price = (c) => Number(String(c.price).replace(/\D/g, ""));
-const euros = (n) => n.toLocaleString("fr-FR") + " €";
+const budget = american ? dollars(500000) : 500000;
 function Photo({ car }) {
   const { src } = usePreview(car, 0, true);
   return (
@@ -28,12 +30,11 @@ function draw(cars, n = 4) {
 function Budget({ cars, stats, update }) {
   const [text, search] = useState("");
   const garage = cars.filter((c) => stats.garage?.includes(c.id));
-  const rest = 500000 - garage.reduce((s, c) => s + price(c), 0);
+  const rest = budget - garage.reduce((s, c) => s + price(c), 0);
   const matches = cars
     .filter(
       (c) =>
         !garage.includes(c) &&
-        c.price?.includes?.("€") &&
         price(c) > 0 &&
         price(c) <= rest &&
         label(c).toLowerCase().includes(text.toLowerCase()),
@@ -54,7 +55,7 @@ function Budget({ cars, stats, update }) {
         <Photo car={c} />
         {label(c)}{" "}
         <small>
-          {euros(price(c))} {remove ? "−" : "+"}
+          {formatMoney(price(c))} {remove ? "−" : "+"}
         </small>
       </button>
     );
@@ -62,27 +63,26 @@ function Budget({ cars, stats, update }) {
   return (
     <div className="budget">
       <p>
-        Choisis cinq voitures pour 500 000 €. Clique sur un modèle choisi pour
-        le retirer.
+        {tr("Choisis cinq voitures pour {budget}. Clique sur un modèle choisi pour le retirer.").replace("{budget}", formatMoney(budget))}
       </p>
       <h3>
-        {garage.length}/5 · {euros(rest)} disponibles
+        {garage.length}/5 · {formatMoney(rest)} {tr("disponibles")}
       </h3>
       {garage.map((c) => row(c, true))}
       {garage.length === 5 ? (
-        <p>Garage complet ! Tu as débloqué le succès Collectionneur.</p>
+        <p>{tr("Garage complet ! Tu as débloqué le succès Collectionneur.")}</p>
       ) : (
         <>
           <input
             type="search"
-            placeholder="Chercher parmi les modèles abordables"
+            placeholder={tr("Chercher parmi les modèles abordables")}
             value={text}
             onChange={(e) => search(e.target.value)}
           />
           {matches.slice(0, 20).map((c) => row(c, false))}
           {!matches.length && (
             <p>
-              Aucun modèle disponible. Modifie la recherche ou libère du budget.
+              {tr("Aucun modèle disponible. Modifie la recherche ou libère du budget.")}
             </p>
           )}
         </>
@@ -118,14 +118,14 @@ function PhotoGame({ mode, cars, stats, update }) {
   if (timed && !end)
     return (
       <button className="gold" onClick={() => begin(Date.now() + 60000)}>
-        Démarrer · 60 secondes
+        {tr("Démarrer · 60 secondes")}
       </button>
     );
-  if (!seconds) return <h3>Temps écoulé · {points} modèles reconnus</h3>;
+  if (!seconds) return <h3>{tr("Temps écoulé ·")} {points} {tr("modèles reconnus")}</h3>;
   if (vote)
     return (
       <>
-        <p>Laquelle garderais-tu ? {stats.votes || 0} duels joués.</p>
+        <p>{tr("Laquelle garderais-tu ?")} {stats.votes || 0} {tr("duels joués.")}</p>
         <div className="gameGrid">
           {choices.map((c) => (
             <button
@@ -142,7 +142,7 @@ function PhotoGame({ mode, cars, stats, update }) {
         </div>
         {stats.winner && (
           <p>
-            Dernier choix ·{" "}
+            {tr("Dernier choix ·")}{" "}
             {label(cars.find((c) => c.id === stats.winner) || choices[0])}
           </p>
         )}
@@ -152,8 +152,8 @@ function PhotoGame({ mode, cars, stats, update }) {
     <>
       <p>
         {timed
-          ? seconds + " s restantes"
-          : "Devine le modèle · " + (3 - level) + " points en jeu"}{" "}
+          ? seconds + tr(" s restantes")
+          : tr("Devine le modèle · ") + (3 - level) + tr(" points en jeu")}{" "}
         · Score {points}
       </p>
       <div
@@ -170,7 +170,7 @@ function PhotoGame({ mode, cars, stats, update }) {
       {timed && <p role="status">{feedback}</p>}
       {!timed && level < 2 && answer === null && (
         <button onClick={() => show(level + 1)}>
-          Dévoiler davantage (−1 pt)
+          {tr("Dévoiler davantage (−1 pt)")}
         </button>
       )}
       <div className="gameGrid">
@@ -185,8 +185,8 @@ function PhotoGame({ mode, cars, stats, update }) {
               if (timed) {
                 report(
                   i === target
-                    ? "Bien vu !"
-                    : "C’était " + label(choices[target]),
+                    ? tr("Bien vu !")
+                    : tr("C’était ") + label(choices[target]),
                 );
                 update({ sprint: Math.max(stats.sprint || 0, sum) });
                 next();
@@ -203,11 +203,11 @@ function PhotoGame({ mode, cars, stats, update }) {
       {answer !== null && (
         <>
           <p>
-            {answer === target ? "Bravo ! " : "C’était "}{" "}
+            {answer === target ? tr("Bravo ! ") : tr("C’était ")}{" "}
             {label(choices[target])}
           </p>
           <button className="gold" onClick={next}>
-            Photo suivante
+            {tr("Photo suivante")}
           </button>
         </>
       )}
@@ -216,12 +216,12 @@ function PhotoGame({ mode, cars, stats, update }) {
 }
 
 const modes = {
-  Libre: "Quiz classique",
-  Jour: "Quiz du jour",
-  Sprint: "Sprint photo · 60 s",
-  Mystère: "Photo mystère",
-  Duel: "Duel de préférences",
-  Budget: "Garage de rêve",
+  Libre: tr("Quiz classique"),
+  Jour: tr("Quiz du jour"),
+  Sprint: tr("Sprint photo · 60 s"),
+  Mystère: tr("Photo mystère"),
+  Duel: tr("Duel de préférences"),
+  Budget: tr("Garage de rêve"),
 };
 export default function Arcade({ cars, prefs, save, open, favorites }) {
   const [mode, play] = useState("");
@@ -241,12 +241,12 @@ export default function Arcade({ cars, prefs, save, open, favorites }) {
   const hits = stats.hits || 0;
   const level =
     hits >= 100
-      ? "Légende"
+      ? tr("Légende")
       : hits >= 50
         ? "Expert"
         : hits >= 15
-          ? "Passionné"
-          : "Amateur";
+          ? tr("Passionné")
+          : tr("Amateur");
   const favBrands = cars
     .filter((c) => favorites.includes(c.id))
     .map((c) => c.brand);
@@ -257,8 +257,8 @@ export default function Arcade({ cars, prefs, save, open, favorites }) {
     return (
       <div className="arcade">
         <h3>
-          {level} · {hits} bonne{hits > 1 ? "s" : ""} réponse
-          {hits > 1 ? "s" : ""}
+          {level} · {hits} {tr("bonne")}{!english && hits > 1 ? "s" : ""} {tr("réponse")}
+          {(english ? hits !== 1 : hits > 1) ? "s" : ""}
         </h3>
         {hits < 100 && (
           <div className="xp">
@@ -268,10 +268,10 @@ export default function Arcade({ cars, prefs, save, open, favorites }) {
             />
             <small>
               {hits < 15
-                ? "Passionné à 15"
+                ? tr("Passionné à 15")
                 : hits < 50
-                  ? "Expert à 50"
-                  : "Légende à 100"}
+                  ? tr("Expert à 50")
+                  : tr("Légende à 100")}
             </small>
           </div>
         )}
@@ -286,20 +286,19 @@ export default function Arcade({ cars, prefs, save, open, favorites }) {
           ))}
         </div>
         <p>
-          {stats.games || 0} parties · Précision{" "}
-          {stats.games ? Math.round((hits * 10) / stats.games) + " %" : "—"} ·
-          Record {stats.best || 0}/10
+          {stats.games || 0} {tr("parties · Précision")}{" "}
+          {stats.games ? Math.round((hits * 10) / stats.games) + " %" : "—"} {tr("· Record")} {stats.best || 0}/10
         </p>
         <p>
-          Sprint {stats.sprint || 0} · Mystère {stats.mystery || 0} pts{" "}
-          {top && " · Marque favorite : " + top[0]}
+          Sprint {stats.sprint || 0} {tr("· Mystère")} {stats.mystery || 0} pts{" "}
+          {top && tr(" · Marque favorite : ") + top[0]}
         </p>
-        <h3>Succès</h3>
+        <h3>{tr("Succès")}</h3>
         {Object.entries({
-          "Explorateur · 10 fiches": prefs.recent?.length >= 10,
-          "Collectionneur · garage complet": stats.garage?.length === 5,
-          "Sans faute · 10/10": stats.best === 10,
-          "Photographe · un album": Object.values(prefs.notes || {}).some(
+          [tr("Explorateur · 10 fiches")]: prefs.recent?.length >= 10,
+          [tr("Collectionneur · garage complet")]: stats.garage?.length === 5,
+          [tr("Sans faute · 10/10")]: stats.best === 10,
+          [tr("Photographe · un album")]: Object.values(prefs.notes || {}).some(
             (n) => n.album,
           ),
         }).map(([key, v]) => (
@@ -311,10 +310,10 @@ export default function Arcade({ cars, prefs, save, open, favorites }) {
     );
   return (
     <div className="arcade">
-      <button onClick={() => play("")}>← Jeux</button>
+      <button onClick={() => play("")}>{tr("← Jeux")}</button>
       <h3>{modes[mode]}</h3>
       {mode === "Jour" && (
-        <p>10 questions communes aujourd’hui. Seul le premier score compte.</p>
+        <p>{tr("10 questions communes aujourd’hui. Seul le premier score compte.")}</p>
       )}
       {["Libre", "Jour"].includes(mode) ? (
         <Quiz

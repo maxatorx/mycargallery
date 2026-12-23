@@ -1,3 +1,4 @@
+import { tr } from "./utils/language.js";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { UserProvider } from "./context/UserContext";
 import { ThemeProvider } from "./context/ThemeContext";
@@ -22,7 +23,7 @@ function App() {
               fontSize: '1.5rem',
               background: 'var(--bg-primary)'
             }}>
-              Chargement...
+              {tr("Chargement...")}
             </div>
           }>
             <Routes>

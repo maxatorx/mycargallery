@@ -63,6 +63,7 @@ html {
 .editorial .feature > img {
   width: 100%;
   height: 100%;
+  filter: brightness(0.85);
   object-position: center 55%;
 }
 .editorial .feature:before {

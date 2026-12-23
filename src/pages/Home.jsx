@@ -1,3 +1,8 @@
+import { formatWeight } from "../utils/weight.js";
+import { speedUnit } from "../utils/speed.js";
+import { localCars } from "../utils/catalogueLanguage.js";
+import LanguageSwitch from "../components/LanguageSwitch";
+import { english, numberLocale, tr } from "../utils/language.js";
 import PhotoViewer from "../components/PhotoViewer";
 import Sync from "../components/Sync";
 import { lazy, Suspense } from "react";
@@ -41,31 +46,31 @@ import { getCanonicalBrandSlug } from "../utils/brandUtils";
 import { getBrandMeta } from "../data/brandsMeta";
 
 const fieldNames = {
-  brand: "Marque",
-  country: "Pays de la marque",
-  category: "Catégorie",
-  engine: "Moteur",
-  year: "Année min.",
-  until: "Année max.",
-  power: "Puissance min. (ch)",
-  price: "Prix max. (€)",
-  topSpeed: "Vitesse min. (km/h)",
-  acceleration: "0–100 max. (s)",
+  brand: tr("Marque"),
+  country: tr("Pays de la marque"),
+  category: tr("Catégorie"),
+  engine: tr("Moteur"),
+  year: tr("Année min."),
+  until: tr("Année max."),
+  power: tr("Puissance min. (ch)"),
+  price: tr("Prix max. (€)"),
+  topSpeed: tr("Vitesse min. (km/h)"),
+  acceleration: tr("0–100 max. (s)"),
 };
 const orders = {
-  year: "Année",
-  power: "Puissance",
-  topSpeed: "Vitesse max.",
-  acceleration: "0–100 km/h",
-  price: "Prix",
-  weight: "Poids",
+  year: tr("Année"),
+  power: tr("Puissance"),
+  topSpeed: tr("Vitesse max."),
+  acceleration: tr("0–100 km/h"),
+  price: tr("Prix"),
+  weight: tr("Poids"),
   unitsProduced: "Production",
 };
 const countryNames = {
-  "Etats-Unis": "États-Unis",
-  Suede: "Suède",
-  Tchequie: "Tchéquie",
-  "Coree du Sud": "Corée du Sud",
+  "Etats-Unis": tr("États-Unis"),
+  Suede: tr("Suède"),
+  Tchequie: tr("Tchéquie"),
+  "Coree du Sud": tr("Corée du Sud"),
 };
 const catalog = cars.filter(hasValidImages).map(withValidImages);
 const featured = [9, 179, 67, 82, 106, 1]
@@ -95,7 +100,7 @@ function Gallery({ user, toggleFavorite, storage }) {
   const [params, navigate] = useSearchParams();
   const [prefs, save] = useState(() => read(storage));
   const [panel, setPanel] = useState("");
-  const [view, setView] = useState("Galerie");
+  const [view, setView] = useState(tr("Galerie"));
   const [slide, setSlide] = useState(0);
   const [filters, filter] = useState({});
   const [limit, more] = useState(18);
@@ -111,12 +116,12 @@ function Gallery({ user, toggleFavorite, storage }) {
     () =>
       [
         ...catalog,
-        ...(user?.cars || []).filter(hasValidImages).map(withValidImages),
+        ...localCars(user?.cars || []).filter(hasValidImages).map(withValidImages),
       ].map((c) => {
         const { country, founded } = getBrandMeta(
           getCanonicalBrandSlug(c.brand),
         );
-        return { ...c, founded, country: countryNames[country] || country };
+        return { ...c, founded, country: tr(countryNames[country] || country) };
       }),
     [user?.cars],
   );
@@ -219,8 +224,8 @@ function Gallery({ user, toggleFavorite, storage }) {
           c.brand + " " + c.model,
           c.engine,
           c.power,
-          c.topSpeed + " km/h",
-          "Photos et fiche technique",
+          ...(c.topSpeed ? [c.topSpeed + " " + speedUnit] : []),
+          tr("Photos et fiche technique"),
         ].join(" · "),
         pathname: "/?car=" + c.id,
         image: c.images[0],
@@ -303,7 +308,7 @@ function Gallery({ user, toggleFavorite, storage }) {
   }
   const recent = prefs.recent || [];
   const garage = view === "Garage";
-  const ranking = view === "Classements";
+  const ranking = view === tr("Classements");
   const active = Object.entries(filters).filter(([, v]) => v !== "");
   const results = filteredCars.filter((c) => {
     if (
@@ -311,7 +316,7 @@ function Gallery({ user, toggleFavorite, storage }) {
       (album ? notes[c.id]?.album?.trim() !== album : !favorites.includes(c.id))
     )
       return false;
-    if (view === "Historique" && !recent.includes(c.id)) return false;
+    if (view === tr("Historique") && !recent.includes(c.id)) return false;
     if (ranking && !(value(c, sortOption) > 0)) return false;
     return active.every(([k, v]) => {
       if (options[k]) return c[k] === v;
@@ -333,7 +338,7 @@ function Gallery({ user, toggleFavorite, storage }) {
       if (!(x > 0) || !(y > 0)) return Number(y > 0) - Number(x > 0);
       return ascending.has(sortOption) ? x - y : y - x;
     });
-  else if (view === "Historique")
+  else if (view === tr("Historique"))
     results.sort((a, b) => recent.indexOf(a.id) - recent.indexOf(b.id));
   function reset() {
     filter({});
@@ -345,7 +350,7 @@ function Gallery({ user, toggleFavorite, storage }) {
     reset();
     setAlbum("");
     setView(next);
-    setSortOption(next === "Classements" ? "power" : "");
+    setSortOption(next === tr("Classements") ? "power" : "");
     window.scrollTo(0, 0);
   }
   const hero = featured[slide];
@@ -355,7 +360,7 @@ function Gallery({ user, toggleFavorite, storage }) {
   useEffect(() => {
     if (
       paused ||
-      view !== "Galerie" ||
+      view !== tr("Galerie") ||
       panel ||
       selectedCar ||
       search ||
@@ -369,6 +374,8 @@ function Gallery({ user, toggleFavorite, storage }) {
     }, 9500);
     return () => clearInterval(id);
   }, [paused, view, panel, selectedCar, search, active.length, comparing]);
+  const brandCount = new Set(results.map((c) => c.brand)).size;
+  const countryCount = new Set(results.map((c) => c.country).filter(Boolean)).size;
   const nav = (label, icon) => (
     <button aria-pressed={view === label} onClick={() => go(label)}>
       {icon}
@@ -386,7 +393,7 @@ function Gallery({ user, toggleFavorite, storage }) {
               value={filters[k] || ""}
               onChange={(e) => filter({ ...filters, [k]: e.target.value })}
             >
-              <option value="">Tous</option>
+              <option value="">{tr("Tous")}</option>
               {options[k].map((o) => (
                 <option key={o}>{o}</option>
               ))}
@@ -422,29 +429,29 @@ function Gallery({ user, toggleFavorite, storage }) {
       >
         <header>
           <div className="wrap row">
-            <button className="word" onClick={() => go("Galerie")}>
+            <button className="word" onClick={() => go(tr("Galerie"))}>
               <img
                 alt="MyCarGallery"
                 src={import.meta.env.BASE_URL + "assets/mcg-192.png"}
               />
             </button>
             <nav>
-              {nav("Galerie", <FiGrid />)}
+              {nav(tr("Galerie"), <FiGrid />)}
               <Link to="/brands">
                 <FiLayers />
-                Marques
+                {tr("Marques")}
               </Link>
-              {nav("Classements", <FiAward />)}
+              {nav(tr("Classements"), <FiAward />)}
               {nav("Garage", <FiHeart />)}
-              <button onClick={() => setPanel("Quiz et défis")}>
+              <button onClick={() => setPanel(tr("Quiz et défis"))}>
                 <FiZap />
-                Quiz & jeux
+                {tr("Quiz & jeux")}
               </button>
             </nav>
             <div className="actions">
               {user && (
                 <button
-                  aria-label="Ajouter une voiture"
+                  aria-label={tr("Ajouter une voiture")}
                   onClick={() => setShowAddCarModal(true)}
                 >
                   <FiPlus />
@@ -456,13 +463,14 @@ function Gallery({ user, toggleFavorite, storage }) {
                 }
               >
                 <FiUser />
-                {user ? "Profil" : "Connexion"}
+                {user ? tr("Profil") : tr("Connexion")}
               </button>
+              <LanguageSwitch />
             </div>
           </div>
         </header>
         <main className="wrap">
-          {view === "Galerie" && !search && !active.length && (
+          {view === tr("Galerie") && !search && !active.length && (
             <section className="feature">
               <img
                 key={hero.id}
@@ -487,14 +495,14 @@ function Gallery({ user, toggleFavorite, storage }) {
 
                 <button className="gold" onClick={() => photos(hero)}>
                   {hero.images.length === 1
-                    ? "Voir la photo"
-                    : "Voir les " + hero.images.length + " photos"}{" "}
+                    ? tr("Voir la photo")
+                    : tr("Voir les ") + hero.images.length + " photos"}{" "}
                   <FiArrowRight />
                 </button>
               </div>
               <div className="arrows">
                 <button
-                  aria-label={paused ? "Lecture" : "Pause"}
+                  aria-label={paused ? tr("Lecture") : "Pause"}
                   onClick={() => pause(!paused)}
                 >
                   {paused ? "▶" : "Ⅱ"}
@@ -507,7 +515,7 @@ function Gallery({ user, toggleFavorite, storage }) {
                 {[-1, 1].map((n) => (
                   <button
                     key={n}
-                    aria-label={n === 1 ? "Modèle suivant" : "Modèle précédent"}
+                    aria-label={n === 1 ? tr("Modèle suivant") : tr("Modèle précédent")}
                     onClick={() =>
                       setSlide((slide + n + featured.length) % featured.length)
                     }
@@ -521,36 +529,35 @@ function Gallery({ user, toggleFavorite, storage }) {
           <div className="row heading">
             <div>
               <h2>
-                {view === "Galerie"
-                  ? "La collection"
+                {view === tr("Galerie")
+                  ? tr("La collection")
                   : garage
-                    ? "Mon garage"
+                    ? tr("Mon garage")
                     : view}
               </h2>
               <span aria-live="polite">
-                {count.toLocaleString("fr-FR")} modèles ·{" "}
-                {new Set(results.map((c) => c.brand)).size} marques ·{" "}
-                {new Set(results.map((c) => c.country).filter(Boolean)).size}{" "}
-                pays
+                {count.toLocaleString(numberLocale)} {count === 1 ? tr("modèle ·") : tr("modèles ·")}{" "}
+                {brandCount} {brandCount === 1 ? tr("marque ·") : tr("marques ·")}{" "}
+                {countryCount} {english && countryCount === 1 ? "country" : tr("pays")}
               </span>
             </div>
             <div className="actions">
-              <button onClick={() => setPanel("Explorer")}>
-                <FiLayers /> Explorer
+              <button onClick={() => setPanel(tr("Explorer"))}>
+                <FiLayers /> {tr("Explorer")}
               </button>
               <button
                 onClick={() =>
-                  go(view === "Historique" ? "Galerie" : "Historique")
+                  go(view === tr("Historique") ? tr("Galerie") : tr("Historique"))
                 }
               >
-                {view === "Historique" ? "Retour" : "Historique"}
+                {view === tr("Historique") ? tr("Retour") : tr("Historique")}
               </button>
               <button
                 disabled={!count}
                 onClick={() => open(results[Math.floor(Math.random() * count)])}
               >
                 <FiShuffle />
-                Au hasard
+                {tr("Au hasard")}
               </button>
             </div>
           </div>
@@ -561,7 +568,7 @@ function Gallery({ user, toggleFavorite, storage }) {
           {garage && (
             <div className="chips">
               <button aria-pressed={!album} onClick={() => setAlbum("")}>
-                Favoris
+                {tr("Favoris")}
               </button>
               {albums.map((a) => (
                 <button
@@ -572,12 +579,12 @@ function Gallery({ user, toggleFavorite, storage }) {
                   {a}
                 </button>
               ))}
-              <p>Créez un album depuis le carnet d’une fiche.</p>
+              <p>{tr("Créez un album depuis le carnet d’une fiche.")}</p>
             </div>
           )}
-          {view === "Historique" && recent.length > 0 && (
+          {view === tr("Historique") && recent.length > 0 && (
             <button onClick={() => save({ ...prefs, recent: [] })}>
-              Effacer l’historique
+              {tr("Effacer l’historique")}
             </button>
           )}
           <div className="tools">
@@ -585,8 +592,8 @@ function Gallery({ user, toggleFavorite, storage }) {
               <FiSearch />
               <input
                 type="search"
-                placeholder="Rechercher…"
-                aria-label="Recherche"
+                placeholder={tr("Rechercher…")}
+                aria-label={tr("Recherche")}
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -594,16 +601,16 @@ function Gallery({ user, toggleFavorite, storage }) {
                 }}
               />
             </label>
-            <button onClick={() => setPanel("Filtres")}>
+            <button onClick={() => setPanel(tr("Filtres"))}>
               <FiSliders />
-              Filtres {active.length || ""}
+              {tr("Filtres")} {active.length || ""}
             </button>
             <select
-              aria-label="Trier par"
+              aria-label={tr("Trier par")}
               value={sortOption}
               onChange={(e) => setSortOption(e.target.value)}
             >
-              {!ranking && <option value="">Trier par</option>}
+              {!ranking && <option value="">{tr("Trier par")}</option>}
               {Object.entries(orders).map(([k, v]) => (
                 <option value={k} key={k}>
                   {v} {ascending.has(k) ? "↑" : "↓"}
@@ -619,7 +626,7 @@ function Gallery({ user, toggleFavorite, storage }) {
               </button>
             ))}
             {(search || active.length > 0) && (
-              <button onClick={reset}>Réinitialiser</button>
+              <button onClick={reset}>{tr("Réinitialiser")}</button>
             )}
           </div>
           <div className="tiles">
@@ -627,9 +634,9 @@ function Gallery({ user, toggleFavorite, storage }) {
               <div key={car.id}>
                 {ranking && (
                   <p>
-                    {orders[sortOption]} · {car[sortOption]}{" "}
+                    {orders[sortOption]} · {sortOption === "weight" ? formatWeight(car.weight) : car[sortOption]}{" "}
                     {
-                      { topSpeed: "km/h", weight: "kg", acceleration: "s" }[
+                      { topSpeed: speedUnit, acceleration: "s" }[
                         sortOption
                       ]
                     }
@@ -653,23 +660,23 @@ function Gallery({ user, toggleFavorite, storage }) {
             <div className="empty">
               <p>
                 {garage && !album && !favorites.length
-                  ? "Cliquez sur le cœur d’une voiture pour la retrouver ici."
-                  : view === "Historique" && !recent.length
-                    ? "Les fiches consultées apparaîtront ici."
-                    : "Aucun résultat pour cette sélection."}
+                  ? tr("Cliquez sur le cœur d’une voiture pour la retrouver ici.")
+                  : view === tr("Historique") && !recent.length
+                    ? tr("Les fiches consultées apparaîtront ici.")
+                    : tr("Aucun résultat pour cette sélection.")}
               </p>
-              <button onClick={() => go("Galerie")}>Voir la collection</button>
+              <button onClick={() => go(tr("Galerie"))}>{tr("Voir la collection")}</button>
             </div>
           )}
           {count > limit && (
             <button className="more" onClick={() => more(limit + 18)}>
-              Afficher plus · {count - limit} restants
+              {tr("Afficher plus ·")} {count - limit} {tr("restants")}
             </button>
           )}
           <footer className="row">
             <a href="https://maxime-delmas.fr/">© Maxime Delmas</a>
             <button onClick={() => window.scrollTo(0, 0)}>
-              Haut de page <FiArrowUp />
+              {tr("Haut de page")} <FiArrowUp />
             </button>
           </footer>
         </main>
@@ -679,7 +686,7 @@ function Gallery({ user, toggleFavorite, storage }) {
               <button
                 key={c.id}
                 onClick={() => toggle(c)}
-                aria-label={"Retirer " + c.model}
+                aria-label={tr("Retirer ") + c.model}
               >
                 <img src={c.images[0]} alt="" />
                 <span>{c.model}</span>
@@ -693,17 +700,17 @@ function Gallery({ user, toggleFavorite, storage }) {
                 navigate({ compare: selection.map((c) => c.id).join(",") })
               }
             >
-              Comparer {selection.length}/3
+              {tr("Comparer")} {selection.length}/3
             </button>
           </aside>
         )}
         {panel && (
           <Panel title={panel} close={() => setPanel("")}>
-            {panel === "Filtres" ? (
+            {panel === tr("Filtres") ? (
               <>
                 <div className="fields">{controls}</div>
                 <div className="row">
-                  <button onClick={reset}>Réinitialiser</button>
+                  <button onClick={reset}>{tr("Réinitialiser")}</button>
                   <button
                     className="gold"
                     onClick={() => {
@@ -711,21 +718,21 @@ function Gallery({ user, toggleFavorite, storage }) {
                       setPanel("");
                     }}
                   >
-                    Voir les résultats ({count})
+                    {tr("Voir les résultats (")}{count})
                   </button>
                 </div>
               </>
-            ) : panel === "Quiz et défis" ? (
+            ) : panel === tr("Quiz et défis") ? (
               <Arcade
                 cars={combinedCars.slice(0, catalog.length)}
                 {...{ prefs, save, open, favorites }}
               />
             ) : (
-              <Suspense fallback={<p>Chargement…</p>}>
+              <Suspense fallback={<p>{tr("Chargement…")}</p>}>
                 <Explore
                   cars={combinedCars}
                   {...{ notes, open }}
-                  initial={panel === "Explorer" ? "Pays" : panel}
+                  initial={panel === tr("Explorer") ? tr("Pays") : panel}
                 />
               </Suspense>
             )}
@@ -759,16 +766,16 @@ function Gallery({ user, toggleFavorite, storage }) {
         >
           {(slideIndex) => (
             <details className="journal">
-              <summary>Mon carnet photo · Ajouter à un album</summary>
-              <p>Enregistré dans ce navigateur pour cette voiture.</p>
+              <summary>{tr("Mon carnet photo · Ajouter à un album")}</summary>
+              <p>{tr("Enregistré dans ce navigateur pour cette voiture.")}</p>
               <div className="fields">
                 {Object.entries({
                   album: "Album",
-                  place: "Lieu",
-                  lat: "Latitude (ex. 48.8566)",
-                  lon: "Longitude (ex. 2.3522)",
-                  date: "Date de la photo",
-                  event: "Événement",
+                  place: tr("Lieu"),
+                  lat: tr("Latitude (ex. 48.8566)"),
+                  lon: tr("Longitude (ex. 2.3522)"),
+                  date: tr("Date de la photo"),
+                  event: tr("Événement"),
                 }).map(([k, label]) => (
                   <label key={k}>
                     {label}
@@ -801,7 +808,7 @@ function Gallery({ user, toggleFavorite, storage }) {
                     })
                   }
                 />{" "}
-                Ma photo préférée de ce modèle · n° {slideIndex + 1}
+                {tr("Ma photo préférée de ce modèle · n°")} {slideIndex + 1}
               </label>
               <datalist id="albums">
                 {albums.map((a) => (
@@ -809,8 +816,8 @@ function Gallery({ user, toggleFavorite, storage }) {
                 ))}
               </datalist>
               <textarea
-                aria-label="Anecdote"
-                placeholder="Une anecdote à retenir…"
+                aria-label={tr("Anecdote")}
+                placeholder={tr("Une anecdote à retenir…")}
                 value={note.text || ""}
                 onChange={(e) => annotate("text", e.target.value)}
               />

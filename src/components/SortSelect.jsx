@@ -1,3 +1,4 @@
+import { tr } from "../utils/language.js";
 import React from "react";
 
 const SortSelect = ({ sortOption, setSortOption }) => {
@@ -9,7 +10,7 @@ const SortSelect = ({ sortOption, setSortOption }) => {
     >
       <option value="">Trier par...</option>
       <option value="year">Année</option>
-      <option value="acceleration">0-100 km/h</option>
+      <option value="acceleration">{tr("0–100 km/h")}</option>
       <option value="power">Puissance</option>
       <option value="topSpeed">Vitesse max</option>
       <option value="price">Prix</option>
