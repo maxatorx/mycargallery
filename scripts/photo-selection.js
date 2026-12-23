@@ -1,6 +1,11 @@
 ﻿// Seules ces prises de vue peuvent être importées. Années de référence des modèles, pas de datation des exemplaires.
 export default [
   {
+    id: 838,
+    path: "astonmartin/vantageam6",
+    photos: [5989],
+  },
+  {
     id: 1046,
     path: "astonmartin/db9volante2013",
     photos: [4688],
@@ -191,7 +196,7 @@ export default [
     photos: [4683, 4684, 4685],
     spec: {
       brand: "Bentley",
-      model: "Continental GT W12 (III)",
+      model: "Continental GT (III)",
       year: 2018,
       engine: "W12 6,0 L biturbo",
       power: "635 ch",

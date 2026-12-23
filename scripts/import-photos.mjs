@@ -22,14 +22,16 @@ const expectedHashes = JSON.parse(
 const manifest = [];
 const files = [];
 fs.mkdirSync(folder, { recursive: true });
-const previewDir = "public/previews/validated";
+const previewDir = upload ? folder + "/previews" : "public/previews/validated";
 fs.mkdirSync(previewDir, { recursive: true });
 for (const { id, path, photos, spec } of selection) {
   const images = [];
   for (const n of photos) {
     const archived = folder + "/originaux/IMG_" + n + ".jpeg";
     const input = fs.readFileSync(
-      fs.existsSync(archived) ? archived : "public/assets/Nouveau dossier/IMG_" + n + ".jpeg",
+      fs.existsSync(archived)
+        ? archived
+        : "public/assets/Nouveau dossier/IMG_" + n + ".jpeg",
     );
     const hash = digest(input);
     const expected = expectedHashes[n];
@@ -47,7 +49,7 @@ for (const { id, path, photos, spec } of selection) {
     if (meta.exif || meta.xmp || meta.iptc || (await exifr.gps(bytes)))
       throw Error("Métadonnées présentes : " + local);
     files.push({ local, key, sha: digest(bytes) });
-    if (!upload) {
+    {
       const preview = previewDir + "/" + name.replace(/\.jpeg$/, ".webp");
       if (!fs.existsSync(preview)) {
         await sharp(bytes)
@@ -55,6 +57,11 @@ for (const { id, path, photos, spec } of selection) {
           .webp({ quality: 85 })
           .toFile(preview);
       }
+      if (upload) files.push({
+        local: preview,
+        key: "previews/validated/" + name.replace(/\.jpeg$/, ".webp"),
+        sha: digest(fs.readFileSync(preview)),
+      });
     }
     images.push(upload ? origin + key : local);
   }
@@ -72,22 +79,29 @@ if (upload) {
   )
     throw Error("Configuration OVH absente ou destination non conforme.");
   const client = await createOvhS3Client(config);
-  for (const { local, key, sha } of files) {
-    const bytes = fs.readFileSync(local);
-    if (digest(bytes) !== sha) throw Error("Copie modifiée");
-    try {
-      await client.send(
-        new PutObjectCommand({
-          Bucket: config.bucket,
-          Key: key,
-          Body: bytes,
-          ContentType: "image/jpeg",
-          IfNoneMatch: "*",
-        }),
-      );
-    } catch (e) {
-      if (e.$metadata?.httpStatusCode !== 412)
-        throw Error("Envoi refusé : " + key + " (" + e.name + ")");
+  async function publish({ local, key, sha }) {
+    const current = await fetch(origin + key, { method: "HEAD" });
+    if (!current.ok && ![403, 404].includes(current.status)) {
+      throw Error("Vérification OVH impossible : " + key);
+    }
+    if (!current.ok) {
+      const bytes = fs.readFileSync(local);
+      if (digest(bytes) !== sha) throw Error("Copie modifiée");
+      try {
+        await client.send(
+          new PutObjectCommand({
+            Bucket: config.bucket,
+            Key: key,
+            Body: bytes,
+            ACL: "public-read",
+            ContentType: key.endsWith(".webp") ? "image/webp" : "image/jpeg",
+            IfNoneMatch: "*",
+          }),
+        );
+      } catch (e) {
+        if (e.$metadata?.httpStatusCode !== 412)
+          throw Error("Envoi refusé : " + key + " (" + e.name + ")");
+      }
     }
     const response = await fetch(origin + key, {
       signal: AbortSignal.timeout(60000),
@@ -98,6 +112,9 @@ if (upload) {
     )
       throw Error("Lecture publique non confirmée : " + key);
     console.log("Vérifié", key);
+  }
+  for (let i = 0; i < files.length; i += 3) {
+    await Promise.all(files.slice(i, i + 3).map(publish));
   }
 }
 if (
@@ -115,7 +132,7 @@ fs.writeFileSync(
     ";\n",
 );
 console.log(
-  files.length +
+  manifest.reduce((count, item) => count + item.images.length, 0) +
     " photos, " +
     manifest.length +
     " modèles. " +

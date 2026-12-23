@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="13" fill="#0b0c0e"/>
+  <!-- Silver roofline, windows and wheel arches -->
+  <path fill="#c6c8cb" fill-rule="evenodd" d="
+    M3 26Q8 21 20 20L30 14Q34 11.6 43 13L58 18L61 17L60 21
+    L62 27L60 32H57Q56 25 50 25Q44 25 43 30H23Q21 25 15 25Q9 25 8 32H5Z
+    M23 20L31 15L26 20Z
+    M29 20L34 16Q36 14 43 15L42 20Z
+    M44 20L45 15.5L54 18Q54 20 44 20Z
+    M6 26L14 23Q12 26 6 26Z
+    M26 23L45 22L42 27H28Z"/>
+  <path fill="none" stroke="#96999d" stroke-width="1.7" d="M10 33a5 5 0 0 1 10 0M45 33a5 5 0 0 1 10 0"/>
+  <!-- Letterforms without a font dependency -->
+  <path fill="white" d="
+    M4 52V34H7L14 40L21 34H24V52H19V42L14 46L9 42V52Z
+    M41 34V39H32V47H41V52H30Q27 52 27 49V37Q27 34 30 34Z
+    M60 34V39H49V47H55V45H52V41H60V52H47Q44 52 44 49V37Q44 34 47 34Z"/>
+</svg>

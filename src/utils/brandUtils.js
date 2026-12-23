@@ -445,7 +445,7 @@ export function getBrandsFromCars(allCars) {
 }
 
 export function setDocumentFavicon(href) {
-  const iconHref = href || `${import.meta.env.BASE_URL}assets/favicon.ico`;
+  const iconHref = href || `${import.meta.env.BASE_URL}assets/favicon.ico?v=2`;
   let link = document.querySelector("link[rel='icon']");
 
   if (!link) {

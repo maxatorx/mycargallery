@@ -54,13 +54,12 @@ Le site utilise React, React Router et Vite. Fuse.js assure la recherche, D3 et 
 | [src/pages](src/pages) | Galerie et pages des constructeurs |
 | [src/components](src/components) | Visionneuse, fiches, comparateur, jeux et garage |
 | [public/previews](public/previews) | Aperçus WebP et index des métadonnées |
-| [public/previews/validated](public/previews/validated) | Copies WebP des photographies validées en attente de transfert sur OVHcloud |
 
 Conservez les identifiants des véhicules lors des mises à jour. Les liens partagés, les favoris et le carnet les utilisent pour retrouver les fiches.
 
 Pour accéder au stockage avec les scripts S3, copiez [.env.example](.env.example) dans `.env` et suivez le [guide OVHcloud](docs/ovh-s3.md). Gardez les clés privées hors du dépôt.
 
-La galerie charge les nouvelles photos depuis les WebP inclus dans le dépôt. Sur la machine qui conserve les originaux et leurs empreintes dans `photo-staging/`, la commande `node scripts/import-photos.mjs` régénère les copies manquantes et le catalogue validé. L’option `--upload` transfère les images vers OVHcloud et vérifie leur lecture publique avant de remplacer les chemins locaux par les URL distantes.
+La visionneuse charge les JPEG haute définition depuis OVHcloud. Les miniatures utilisent les WebP du dépôt. Sur la machine qui conserve les originaux et leurs empreintes dans `photo-staging/`, la commande `node scripts/import-photos.mjs --upload` transfère les photos sélectionnées, autorise leur lecture publique et vérifie leur contenu avant de mettre à jour le catalogue. Le script conserve les objets existants.
 
 ## Déploiement et données personnelles
 

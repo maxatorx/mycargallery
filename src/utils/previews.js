@@ -1,4 +1,16 @@
 ﻿import { useEffect, useState } from "react";
+import batch, { published } from "../data/validatedPhotos.js";
+
+// Keep the full OVH JPEG for the viewer and use the OVH WebP in lists.
+const ovhPreviews = new Map();
+if (published) {
+  for (const { images } of batch) {
+    for (const url of images) {
+      const name = url.split("/").pop().replace(/\.jpeg$/, ".webp");
+      ovhPreviews.set(url, new URL("/previews/validated/" + name, url).href);
+    }
+  }
+}
 let cache, request;
 export function usePreview(c, i = 0, tiny = false) {
   const [, refresh] = useState(false);
@@ -15,6 +27,8 @@ export function usePreview(c, i = 0, tiny = false) {
   const key = c.id + "-" + i;
   const info = cache?.[key];
   const original = c.images[i];
+  if (ovhPreviews.has(original))
+    return { src: ovhPreviews.get(original) };
   if (!cache) return {};
   if (info?.src !== original) return { src: original };
   return {
