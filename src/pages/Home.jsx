@@ -1,4 +1,5 @@
 import { formatWeight } from "../utils/weight.js";
+import { ovhPreviews } from "../utils/previews.js";
 import { speedUnit } from "../utils/speed.js";
 import { localCars } from "../utils/catalogueLanguage.js";
 import LanguageSwitch from "../components/LanguageSwitch";
@@ -73,7 +74,17 @@ const countryNames = {
   "Coree du Sud": tr("Corée du Sud"),
 };
 const catalog = cars.filter(hasValidImages).map(withValidImages);
-const featured = [
+const covers = [
+  [1046, "Le ciel ouvert pour mieux entendre le V12.", "The roof down, the V12 in full voice."],
+  [1045, "Quatre phares ronds, toute une époque.", "Four round headlights, unmistakably nineties."],
+  [1043, "Un V8 italien sous un long capot.", "An Italian V8 beneath that long bonnet."],
+  [1038, "Douze cylindres pour traverser un continent.", "Twelve cylinders for crossing continents."],
+  [1037, "Un petit bout de New York sur une icône anglaise.", "A touch of New York on a British icon."],
+  [1031, "Du chrome, deux places et la route devant soi.", "Chrome, two seats and the open road."],
+  [1032, "Le retour du V12 sous le nom Vanquish.", "The Vanquish name returns with a V12."],
+  [1033, "Les huit cylindres se cachent dans le nom.", "Eight cylinders, right there in the name."],
+  [1034, "La première 911 à porter les lettres GT3.", "The first 911 to wear the GT3 badge."],
+  [1044, "Une 944 aux couleurs des rallyes d’époque.", "A 944 dressed in vintage rally colours."],
   [9, "Derrière les persiennes, un V8 biturbo.", "Behind the louvres, a twin-turbo V8."],
   [179, "Un aileron en queue de canard, et la 911 change de silhouette.", "A ducktail spoiler that reshaped the 911."],
   [67, "Le dernier acte du V12 de l’Aventador.", "The final bow of the Aventador’s V12."],
@@ -82,8 +93,36 @@ const featured = [
   [1, "Un hommage au V8, avec un regard vers la F40.", "A tribute to the V8 with a glance back at the F40."],
 ].flatMap(([id, fr, en]) => {
   const car = catalog.find((item) => item.id === id);
-  return car ? [{ ...car, caption: english ? en : fr }] : [];
+  if (!car) return [];
+  const cover = ovhPreviews.get(car.images[0]) ??
+    import.meta.env.BASE_URL + "assets/cover-" + id + ".webp";
+  return [{ ...car, cover, caption: english ? en : fr }];
 });
+
+function selectFeatures() {
+  const key = "mcg.lastFeatures";
+  let previous = new Set();
+  try {
+    previous = new Set(JSON.parse(localStorage.getItem(key)));
+  } catch { /* Storage is optional. */ }
+  const pool = [...covers];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  pool.sort((a, b) => Number(previous.has(a.id)) - Number(previous.has(b.id)));
+  const brands = new Set();
+  const picks = pool.filter(({ brand }) => {
+    if (brands.has(brand)) return false;
+    brands.add(brand);
+    return true;
+  }).slice(0, 6);
+  try {
+    localStorage.setItem(key, JSON.stringify(picks.map(car => car.id)));
+  } catch { /* Keep this selection even when storage is disabled. */ }
+  return picks;
+}
+const featured = selectFeatures();
 const ascending = new Set(["weight", "acceleration", "unitsProduced"]);
 function value(c, k) {
   const raw = c[k];
@@ -499,9 +538,7 @@ function Gallery({ user, toggleFavorite, storage }) {
               <img
                 key={hero.id}
                 fetchPriority="high"
-                src={
-                  import.meta.env.BASE_URL + "assets/cover-" + hero.id + ".webp"
-                }
+                src={hero.cover}
                 alt={hero.brand + " " + hero.model}
               />
               <p className="feature-caption">{hero.caption}</p>
@@ -534,9 +571,9 @@ function Gallery({ user, toggleFavorite, storage }) {
                   {paused ? "▶" : "Ⅱ"}
                 </button>
                 <span>
-                  0{slide + 1}{" "}
+                  {slide + 1}{" "}
                   <i style={{ "--progress": (slide + 1) / featured.length }} />{" "}
-                  0{featured.length}
+                  {featured.length}
                 </span>
                 {[-1, 1].map((n) => (
                   <button

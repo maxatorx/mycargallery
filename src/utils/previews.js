@@ -2,7 +2,7 @@
 import batch, { published } from "../data/validatedPhotos.js";
 
 // Keep the full OVH JPEG for the viewer and use the OVH WebP in lists.
-const ovhPreviews = new Map();
+export const ovhPreviews = new Map();
 if (published) {
   for (const { images } of batch) {
     for (const url of images) {
